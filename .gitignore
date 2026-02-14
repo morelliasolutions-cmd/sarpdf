@@ -30,3 +30,23 @@ ssh-credentials.json
 
 # Local Supabase env file (contains sensitive passwords)
 config/supabase.env.local
+
+# Ignore Docker volumes and DB dumps
+volumes/
+volumes/**
+
+# Ignore common editor/workspace files
+.vscode/
+.idea/
+
+# Python virtualenv
+.venv/
+venv/
+
+# Build artifacts
+*.pyc
+__pycache__/
+
+# Other
+output.txt
+*.csv
