@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ea2a33" />
+  <link rel="icon" type="image/jpeg" href="./appmobile/logo.jpeg?v=20260319d" />
+  <link rel="shortcut icon" type="image/jpeg" href="./appmobile/logo.jpeg?v=20260319d" />
+  <link rel="apple-touch-icon" href="./appmobile/logo.jpeg?v=20260319d" />
+  <title>Détail Intervention - Desktop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    body { font-family: 'Spline Sans', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-[#f8f6f6] text-slate-900 h-screen overflow-hidden">
+  <div class="h-full flex flex-col">
+    <header class="h-16 shrink-0 bg-white border-b border-slate-200 px-6 flex items-center justify-between z-20 relative">
+      <div class="flex items-center gap-3">
+        <button onclick="goBackToBoard()" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-100 transition-colors" title="Retour">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="text-lg font-bold">Détail intervention</h1>
+          <p class="text-xs text-slate-500">Version desktop</p>
+        </div>
+      </div>
+      <a href="chefintervention-desktop.html" class="text-sm font-semibold text-[#ea2a33] hover:underline">Retour au Kanban</a>
+    </header>
+
+    <main class="flex-1 min-h-0">
+      <iframe id="detailsFrame" class="w-full h-full border-0" title="Détail intervention"></iframe>
+    </main>
+  </div>
+
+  <script>
+    function goBackToBoard() {
+      window.location.href = 'chefintervention-desktop.html';
+    }
+
+    /** Masque la nav de chefdetails (iframe) pour que les documents commencent sous le header du shell */
+    function enhanceEmbeddedDetails(frame) {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      if (!doc || !win) return;
+
+      let style = doc.head.querySelector('style[data-chefdetails-desktop]');
+      if (!style) {
+        style = doc.createElement('style');
+        style.setAttribute('data-chefdetails-desktop', '1');
+        style.textContent = 'body > nav { display: none !important; }';
+        doc.head.appendChild(style);
+      }
+    }
+
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (!id) {
+        goBackToBoard();
+        return;
+      }
+      const frame = document.getElementById('detailsFrame');
+      frame.addEventListener('load', function onLoad() {
+        enhanceEmbeddedDetails(frame);
+      });
+      frame.src = `appmobile/1/chefdetails.html?id=${encodeURIComponent(id)}&desktop=1&v=3`;
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

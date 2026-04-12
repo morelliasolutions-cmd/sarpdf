@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.min.js" defer></script>
-<script src="../../js/config.js?v=7" defer></script>
-<script src="../../js/api.js?v=7" defer></script>
+<script src="../../js/config.js?v=9" defer></script>
+<script src="../../js/api.js?v=9" defer></script>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -219,13 +219,38 @@
                     <span class="material-symbols-outlined text-primary">photo_camera</span>
                     Photos du technicien
                 </h3>
-                <span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark" id="photos-count">0/11</span>
+                <span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark" id="photos-count">0/13</span>
 </div>
-<div class="flex gap-4 overflow-x-auto px-4 pb-4 no-scrollbar snap-x snap-mandatory" id="photos-container">
+<div class="flex flex-wrap gap-3 px-4 pb-4" id="photos-container">
 <div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark">
 <span class="material-symbols-outlined text-4xl mb-2 opacity-50">photo_camera</span>
 <p class="text-sm">Chargement des photos...</p>
 </div>
+</div>
+</section>
+
+<!-- Option Photos (BEP, etc.) -->
+<section class="mt-6" id="additional-photos-section" style="display: none;">
+<div class="flex items-center justify-between px-4 pb-3">
+                <h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">add_photo_alternate</span>
+                    Photos supplémentaires
+                </h3>
+                <span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark" id="additional-photos-count">0</span>
+</div>
+<div class="flex flex-wrap gap-3 px-4 pb-4" id="additional-photos-container">
+</div>
+</section>
+
+<section class="mt-6" id="option-photos-section" style="display: none;">
+<div class="flex items-center justify-between px-4 pb-3">
+                <h3 class="text-lg font-bold text-text-main-light dark:text-text-main-dark flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">add_photo_alternate</span>
+                    Photos des Options
+                </h3>
+                <span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark" id="option-photos-count">0</span>
+</div>
+<div class="flex flex-wrap gap-3 px-4 pb-4" id="option-photos-container">
 </div>
 </section>
 
@@ -238,7 +263,7 @@
                 </h3>
                 <span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark" id="pdf-count">0</span>
 </div>
-<div class="flex gap-4 overflow-x-auto px-4 pb-4 no-scrollbar snap-x snap-mandatory" id="pdf-container">
+<div class="flex gap-3 overflow-x-auto px-4 pb-4" id="pdf-container">
 <div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark">
 <span class="material-symbols-outlined text-4xl mb-2 opacity-50">description</span>
 <p class="text-sm">Aucune mesure OTDR</p>
@@ -272,11 +297,23 @@
 </section>
 </main>
 <!-- Sticky Footer Actions -->
-<footer class="fixed bottom-0 left-0 w-full bg-surface-light/95 dark:bg-[#102216]/95 backdrop-blur-lg border-t border-border-light dark:border-border-dark p-4 pb-8 z-50">
-<div class="flex gap-3 max-w-md mx-auto">
+<footer id="action-footer" class="fixed bottom-0 left-0 w-full bg-surface-light/95 dark:bg-[#102216]/95 backdrop-blur-lg border-t border-border-light dark:border-border-dark p-4 pb-8 z-50">
+<div class="flex gap-3 max-w-3xl mx-auto">
+<button type="button" onclick="openManualUploadPicker()" class="px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                Ajouter photo/PDF
+            </button>
 <button onclick="rejectIntervention()" class="flex-1 px-4 py-3.5 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 font-semibold text-sm hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center justify-center gap-2">
 <span class="material-symbols-outlined text-[18px]">report_problem</span>
                 Refuser
+            </button>
+<button id="pdf-action-btn" onclick="openPdfChoiceModal()" class="px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                PDF
+            </button>
+<button onclick="openProductionModal()" class="flex-1 px-4 py-3.5 rounded-lg border border-indigo-200 dark:border-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold text-sm hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_chart</span>
+                Ajouter production
             </button>
 <button onclick="validateIntervention()" class="flex-[2] px-4 py-3.5 rounded-lg bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20 hover:bg-blue-600 transition-colors flex items-center justify-center gap-2">
 <span class="material-symbols-outlined text-[20px]">check</span>
@@ -285,7 +322,41 @@
 </div>
 </footer>
 
+<input id="manualUploadInput" type="file" accept="image/*,.pdf,application/pdf" multiple class="hidden" onchange="handleManualFilesSelected(event)" />
+
+
+<!-- PDF Choice Modal -->
+<div id="pdfChoiceModal" class="fixed inset-0 z-[70] hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="closePdfChoiceModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-4">
+        <div class="w-full sm:max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-text-main-light dark:text-white">Générer un PDF</h3>
+                <button type="button" class="rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" onclick="closePdfChoiceModal()">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <p class="text-xs text-text-sub-light dark:text-gray-400 mb-4">Choisissez le type de rapport à générer.</p>
+            <div class="grid grid-cols-1 gap-2">
+                <button id="pdfInterventionBtn" type="button" onclick="generateInterventionPdf()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-blue-600 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">assignment</span>
+                    PDF Intervention
+                </button>
+                <button id="pdfOptionsBtn" type="button" onclick="generateOptionsPdf()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-orange-200 dark:border-orange-800 text-orange-700 dark:text-orange-300 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">layers</span>
+                    PDF Positions additionnelles
+                </button>
+                <button id="pdfAllDocsBtn" type="button" onclick="downloadAllUploadedDocs()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                    Télécharger PDF + SOR
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
+if (typeof logger === 'undefined') { window.logger = { log: function(){}, warn: console.warn, error: console.error, debug: function(){} }; }
 // Table des couleurs Swisscom pour fibres FTTH (1-24)
 const SWISSCOM_FIBER_COLORS = {
     // 1ère douzaine (1-12)
@@ -368,6 +439,52 @@ function applyFiberColor(fiberNumber, value) {
 let currentInterventionId = null;
 let currentUserRole = null;
 let canEdit = false;
+let currentValidatorName = '';
+let latestMaterialsTotal = 0;
+let isManualUploadInProgress = false;
+let latestPhotoBuckets = {
+    intervention: [],
+    additional: [],
+    option: []
+};
+let latestUploadedDocuments = [];
+
+const DEFAULT_PRODUCTION_PRICING = {
+    version: 3,
+    activities: [
+        { key: 'fio_multinet', label: 'FIO Multinet', base_price: 0, options: [] },
+        { key: 'fio_circet', label: 'FIO Circet', base_price: 0, options: [] },
+        { key: 'swiss4net', label: 'Swiss4net', base_price: 0, options: [] },
+        { key: 'rollout', label: 'Rollout', base_price: 0, options: [] },
+        { key: 'manchon', label: 'Manchon', base_price: 0, options: [] }
+    ]
+};
+
+const FTTH_OPTIONS_CATALOG = [
+    { key: 'oto-reepissure', label: 'OTO Réépissure / Extension', price: 0 },
+    { key: 'order-aborted', label: 'Order Aborted OTO Available', price: 0 },
+    { key: 'accord-mnc', label: 'Accord MNC Préalable', price: 0 },
+    { key: 'connexion-bep', label: 'Connexion BEP-Colonne', price: 0 },
+    { key: 'ap-etage', label: 'Installation AP par Étage', price: 0 },
+    { key: 'bep-16v1', label: 'BEP 16 V1 (HAK Optique)', price: 0 },
+    { key: 'bep-24v1', label: 'BEP 24 V1 (HAK Optique)', price: 0 },
+    { key: 'bep-36v1', label: 'BEP 36 V1 (HAK Optique)', price: 0 },
+    { key: 'bep-48v1', label: 'BEP 48 V1 (HAK Optique)', price: 0 },
+    { key: 'liaison-bep-colonne', label: 'Liaison BEP-Colonne Montante', price: 0 },
+    { key: 'ap-incendie', label: 'AP Étage Protection Incendie', price: 0 },
+    { key: 'contournement-horizontal', label: 'Contournement Horizontal Local', price: 0 },
+    { key: 'contournement-colonnes', label: 'Contournement Colonnes Montantes', price: 0 },
+    { key: 'hak-2hv3', label: 'Équipement HAK 2 H V3', price: 0 },
+    { key: 'bep-o6v2', label: 'BEP o6 V2 (HAK)', price: 0 },
+    { key: 'bep-report', label: 'BEP Report (Consultation MNC)', price: 0 }
+];
+
+function _isFtthPricingActivity(key) {
+    return key === 'fio_multinet' || key === 'fio_circet';
+}
+
+let productionPricingConfig = JSON.parse(JSON.stringify(DEFAULT_PRODUCTION_PRICING));
+let detectedProductionOptions = [];
 
 // ===== CACHE SYSTEM =====
 const CACHE_PREFIX = 'chef_chantier_';
@@ -381,7 +498,7 @@ function saveToCache(key, data) {
             timestamp: Date.now()
         };
         localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(cacheData));
-        console.log('Données sauvegardées dans le cache:', key);
+        logger.log('Données sauvegardées dans le cache:', key);
     } catch (error) {
         console.error('Erreur sauvegarde cache:', error);
     }
@@ -398,12 +515,12 @@ function loadFromCache(key) {
         
         // Vérifier si le cache est encore valide (moins de 5 minutes)
         if (age < CACHE_DURATION) {
-            console.log('Données chargées depuis le cache:', key, '(âge:', Math.round(age/1000), 's)');
+            logger.log('Données chargées depuis le cache:', key, '(âge:', Math.round(age/1000), 's)');
             return cacheData.data;
         } else {
             // Cache expiré, le supprimer
             localStorage.removeItem(CACHE_PREFIX + key);
-            console.log('Cache expiré pour:', key);
+            logger.log('Cache expiré pour:', key);
             return null;
         }
     } catch (error) {
@@ -420,9 +537,8 @@ function getInterventionCacheKey(interventionId) {
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', async function() {
     await initializeApp();
-    // Charger d'abord depuis le cache (instantané)
-    loadInterventionDetailsFromCache();
-    // Puis charger depuis Supabase et mettre à jour
+    // Charger d'abord depuis le cache (instantané), puis depuis Supabase
+    await loadInterventionDetailsFromCache();
     await loadInterventionDetails();
 });
 
@@ -469,6 +585,8 @@ async function initializeApp() {
         window.location.href = 'index.html';
         return;
     }
+
+    currentValidatorName = user.email ? user.email.split('@')[0] : '';
     
     // Récupérer le rôle
     const { data: roleData, error: roleError } = await window.supabase
@@ -485,9 +603,15 @@ async function initializeApp() {
     currentUserRole = roleData.role;
     canEdit = (currentUserRole === 'admin' || currentUserRole === 'chef_chantier');
     
-    console.log('👤 Utilisateur connecté:', user.email);
-    console.log('🎭 Rôle:', currentUserRole);
-    console.log('✏️ Peut éditer:', canEdit);
+    logger.log('👤 Utilisateur connecté:', user.email);
+    logger.log('🎭 Rôle:', currentUserRole);
+    logger.log('✏️ Peut éditer:', canEdit);
+    
+    // Masquer les boutons d'action pour les rôles en lecture seule (ex: dispatcher)
+    if (!canEdit) {
+        const actionFooter = document.getElementById('action-footer');
+        if (actionFooter) actionFooter.style.display = 'none';
+    }
     
     // Récupérer l'ID de l'intervention depuis l'URL
     const params = new URLSearchParams(window.location.search);
@@ -502,15 +626,15 @@ async function initializeApp() {
 
 // ===== LOAD INTERVENTION DETAILS =====
 // ===== LOAD INTERVENTION DETAILS FROM CACHE (INSTANTANÉ) =====
-function loadInterventionDetailsFromCache() {
+async function loadInterventionDetailsFromCache() {
     if (!currentInterventionId) return;
     
     const cacheKey = getInterventionCacheKey(currentInterventionId);
     const cachedData = loadFromCache(cacheKey);
     
     if (cachedData) {
-        console.log('Affichage des données en cache (instantané)');
-        populateInterventionDataBasic(cachedData.intervention, cachedData.appointment);
+        logger.log('Affichage des données en cache (instantané)');
+        await populateInterventionDataBasic(cachedData.intervention, cachedData.appointment);
         if (cachedData.photos) {
             renderPhotos(cachedData.photos, cachedData.photoValidations || []);
         }
@@ -521,12 +645,12 @@ function loadInterventionDetailsFromCache() {
 async function loadInterventionDetails() {
     if (!window.supabase || !currentInterventionId) {
         // Si pas de Supabase, essayer le cache
-        loadInterventionDetailsFromCache();
+        await loadInterventionDetailsFromCache();
         return;
     }
     
     try {
-        console.log('Chargement des détails pour intervention ID:', currentInterventionId);
+        logger.log('Chargement des détails pour intervention ID:', currentInterventionId);
         
         // Charger toutes les données en parallèle pour optimiser le temps de chargement
         const [interventionResult, photosResult] = await Promise.all([
@@ -539,7 +663,7 @@ async function loadInterventionDetails() {
             // Charger les photos en même temps - IMPORTANT: sélectionner storage_url
             window.supabase
                 .from('intervention_photos')
-                .select('id, intervention_detail_id, photo_label, storage_path, storage_url, uploaded_at, metadata, ai_score, ai_comment')
+                .select('id, intervention_detail_id, photo_type, photo_label, storage_path, storage_url, uploaded_at, metadata, ai_score, ai_comment, validation_status')
                 .eq('intervention_detail_id', currentInterventionId)
                 .order('uploaded_at', { ascending: true })
         ]);
@@ -547,9 +671,9 @@ async function loadInterventionDetails() {
         const { data: intervention, error } = interventionResult;
         const { data: photos, error: photosError } = photosResult;
         
-        console.log('Photos récupérées:', photos?.length || 0);
+        logger.log('Photos récupérées:', photos?.length || 0);
         if (photos && photos.length > 0) {
-            console.log('Première photo:', JSON.stringify(photos[0], null, 2));
+            logger.log('Première photo:', JSON.stringify(photos[0], null, 2));
         }
         if (photosError) {
             console.error('Erreur chargement photos:', photosError);
@@ -558,7 +682,7 @@ async function loadInterventionDetails() {
         if (error || !intervention) {
             console.error('Erreur chargement intervention:', error);
             // En cas d'erreur, essayer le cache
-            loadInterventionDetailsFromCache();
+            await loadInterventionDetailsFromCache();
             if (!loadFromCache(getInterventionCacheKey(currentInterventionId))) {
                 alert('Intervention non trouvée');
                 goBack();
@@ -578,28 +702,23 @@ async function loadInterventionDetails() {
         const { data: appointment } = await appointmentPromise;
         
         // Populer les données de base immédiatement
-        populateInterventionDataBasic(intervention, appointment);
+        await populateInterventionDataBasic(intervention, appointment);
         
-        // Charger les validations IA et afficher les photos en arrière-plan
-        const photoIds = (photos || []).map(p => p.id);
-        
-        let photoValidations = [];
-        if (photoIds.length > 0) {
-            // Charger les validations en parallèle avec le rendu des photos
-            const validationsPromise = window.supabase
-                .from('photo_ai_validations')
-                .select('photo_id, validation_status, ai_comment, ai_score')
-                .in('photo_id', photoIds);
-            
-            // Rendre les photos immédiatement (sans attendre les validations)
-            await renderPhotos(photos || [], []);
-            
-            // Puis mettre à jour avec les validations quand elles arrivent
-            const { data: validations } = await validationsPromise;
-            photoValidations = validations || [];
+        // Utiliser directement les champs de validation stockés dans intervention_photos
+        // (évite l'appel à photo_ai_validations qui peut ne pas exister selon l'environnement).
+        const photoValidations = (photos || [])
+            .filter(p => p && p.id && (p.validation_status || p.ai_comment || p.ai_score !== null))
+            .map(p => ({
+                photo_id: p.id,
+                validation_status: p.validation_status || 'pending',
+                ai_comment: p.ai_comment || '',
+                ai_score: p.ai_score
+            }));
+
+        if ((photos || []).length > 0) {
             await renderPhotos(photos || [], photoValidations);
         } else {
-            console.log('Aucune photo à afficher');
+            logger.log('Aucune photo à afficher');
             await renderPhotos([], []);
         }
         
@@ -616,7 +735,7 @@ async function loadInterventionDetails() {
     } catch (error) {
         console.error('Erreur:', error);
         // En cas d'erreur, essayer le cache
-        loadInterventionDetailsFromCache();
+        await loadInterventionDetailsFromCache();
         if (!loadFromCache(getInterventionCacheKey(currentInterventionId))) {
             alert('Erreur lors du chargement');
         }
@@ -624,9 +743,10 @@ async function loadInterventionDetails() {
 }
 
 // ===== POPULATE DATA BASIC (sans photos) =====
-function populateInterventionDataBasic(intervention, appointment) {
+async function populateInterventionDataBasic(intervention, appointment) {
     // Store globally for modal access
     window.currentIntervention = intervention;
+    window.currentAppointment = appointment || null;
     
     // ID Installation
     document.getElementById('installation-id').textContent = `#${intervention.mandate_number || intervention.id.substring(0, 8)}`;
@@ -639,12 +759,24 @@ function populateInterventionDataBasic(intervention, appointment) {
     // Statut
     const statusBadge = document.getElementById('status-badge');
     if (statusBadge) {
-        if (intervention.status === 'completed' || intervention.status === 'validated') {
+        if (intervention.status === 'closed') {
+            statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Clôturé';
+        } else if (intervention.status === 'validated') {
             statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-200 border border-green-200 dark:border-green-800';
-            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Validé';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Validé Chef';
+        } else if (intervention.status === 'completed') {
+            statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Soumis par technicien';
         } else if (intervention.status === 'rejected') {
             statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200 border border-red-200 dark:border-red-800';
             statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Refusé';
+        } else if (intervention.status === 'blocked') {
+            statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>On Hold';
+        } else if (intervention.status === 'in_progress') {
+            statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200 border border-orange-200 dark:border-orange-800';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>En cours';
         } else {
             statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200 border border-yellow-200 dark:border-yellow-800';
             statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse"></span>En attente';
@@ -683,8 +815,8 @@ function populateInterventionDataBasic(intervention, appointment) {
     if (fibre3 !== '-') applyFiberColor(3, fibre3);
     if (fibre4 !== '-') applyFiberColor(4, fibre4);
     
-    // Matériel
-    renderMaterials(intervention.materials || []);
+    // Matériel (async - charge les prix depuis inventory_items)
+    await renderMaterials(intervention.materials || []);
     
     // Notes
     document.getElementById('technician-notes').textContent = 
@@ -697,14 +829,14 @@ async function renderPhotos(photos, photoValidations = []) {
     const photosContainer = document.getElementById('photos-container');
     const pdfContainer = document.getElementById('pdf-container');
     
-    console.log('🎨 ===== RENDER PHOTOS =====');
-    console.log('📊 Nombre de photos reçues:', photos?.length || 0);
-    console.log('📋 Liste des photos:', photos);
+    logger.log('🎨 ===== RENDER PHOTOS =====');
+    logger.log('📊 Nombre de photos reçues:', photos?.length || 0);
+    logger.log('📋 Liste des photos:', photos);
     
     if (!photos || photos.length === 0) {
         photosContainer.innerHTML = '<div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark w-full"><span class="material-symbols-outlined text-4xl mb-2 opacity-50">photo_camera</span><p class="text-sm">Aucune photo</p></div>';
         pdfContainer.innerHTML = '<div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark w-full"><span class="material-symbols-outlined text-4xl mb-2 opacity-50">description</span><p class="text-sm">Aucune mesure OTDR</p></div>';
-        document.querySelector('#photos-count').textContent = '0/11';
+        document.querySelector('#photos-count').textContent = '0/13';
         document.querySelector('#pdf-count').textContent = '0';
         return;
     }
@@ -715,16 +847,18 @@ async function renderPhotos(photos, photoValidations = []) {
         validationMap[v.photo_id] = v;
     });
     
-    // Séparer les photos et les PDFs
-    const imagePhotos = [];
-    const pdfDocuments = [];
+    // Séparer les photos intervention, options et PDFs
+    const imagePhotos = [];          // Photos d'intervention standard
+    const additionalImagePhotos = []; // Photos supplémentaires (is_additional=true)
+    const optionImagePhotos = [];    // Photos des options (photo_type commence par "option-")
+    const fileDocuments = [];        // Documents OTDR (PDF + SOR)
     
     // Traiter chaque photo pour obtenir une URL valide
     for (const photo of photos) {
         let photoUrl = null;
         const storagePath = photo.storage_path;
         
-        console.log(`📷 Traitement: ${photo.photo_label} - storage_path: ${storagePath}`);
+        logger.log(`📷 Traitement: ${photo.photo_label} - storage_path: ${storagePath}`);
         
         // On ignore photo.storage_url car il contient souvent des URLs signées expirées
         // On génère toujours une nouvelle URL signée fraîche
@@ -735,7 +869,7 @@ async function renderPhotos(photos, photoValidations = []) {
                 
                 // Déterminer le bucket et nettoyer le chemin
                 if (storagePath.startsWith('intervention-photos/')) {
-                    // Anciennes photos (migration: on regarde dans le bucket privé sans le préfixe)
+                    // Anciennes photos : d'abord essayer en privé (migration), puis fallback public
                     cleanPath = storagePath.replace(/^intervention-photos\//, '');
                     bucketName = 'intervention-photos-private';
                 } else if (storagePath.startsWith('interventions/')) {
@@ -746,7 +880,7 @@ async function renderPhotos(photos, photoValidations = []) {
                     bucketName = 'intervention-photos-private';
                 }
                 
-                console.log(`🔄 ${photo.photo_label} - Bucket: ${bucketName}, Path: ${cleanPath}`);
+                logger.log(`🔄 ${photo.photo_label} - Bucket: ${bucketName}, Path: ${cleanPath}`);
                 
                 const { data: signedData, error: signedError } = await window.supabase.storage
                     .from(bucketName)
@@ -754,17 +888,26 @@ async function renderPhotos(photos, photoValidations = []) {
                 
                 if (signedData?.signedUrl) {
                     photoUrl = signedData.signedUrl;
-                    console.log(`✅ ${photo.photo_label} - Signed URL créée`);
+                    logger.log(`✅ ${photo.photo_label} - Signed URL créée`);
                 } else {
-                    console.log(`⚠️ ${photo.photo_label} - Fichier introuvable sur le serveur. Essai fallback storage_url?`);
-                    // Fallback ultime : si on a une storage_url en base, on tente de l'utiliser même si on l'avait ignorée
-                    if (photo.storage_url) {
-                         console.log(`↪️ Tentative avec storage_url existante`);
-                         photoUrl = photo.storage_url;
+                    // Fallback spécifique pour anciennes photos dans le bucket public
+                    if (storagePath.startsWith('intervention-photos/')) {
+                        const { data: publicData } = window.supabase.storage
+                            .from('intervention-photos')
+                            .getPublicUrl(storagePath);
+                        if (publicData?.publicUrl) {
+                            logger.log(`↪️ ${photo.photo_label} - Fallback bucket public intervention-photos`);
+                            photoUrl = publicData.publicUrl;
+                        }
+                    }
+                    // Fallback ultime : URL signée déjà stockée en base
+                    if (!photoUrl && photo.storage_url) {
+                        logger.log(`↪️ ${photo.photo_label} - Fallback storage_url`);
+                        photoUrl = photo.storage_url;
                     }
                 }
             } catch (error) {
-                console.log(`⚠️ ${photo.photo_label} - Erreur lors de la récupération`);
+                logger.log(`⚠️ ${photo.photo_label} - Erreur lors de la récupération`);
                 if (photo.storage_url) photoUrl = photo.storage_url;
             }
         } else if (photo.storage_url) {
@@ -773,24 +916,61 @@ async function renderPhotos(photos, photoValidations = []) {
         }
         
         if (!photoUrl) {
-            console.log(`⏭️ ${photo.photo_label} - Ignorée (URL non générée)`);
+            logger.log(`⏭️ ${photo.photo_label} - Ignorée (URL non générée)`);
             continue;
         }
         
-        const isPdf = (photo.storage_path || '').toLowerCase().endsWith('.pdf');
+        const lowerPath = (photo.storage_path || '').toLowerCase();
+        const isPdf = lowerPath.endsWith('.pdf');
+        const isSor = lowerPath.endsWith('.sor');
+        const isOption = (photo.photo_type || '').startsWith('option-');
+        const isAdditional = !!photo.is_additional && !isOption && !isPdf && !isSor;
+        const positionText = photo?.metadata?.position || photo?.metadata?.option_position || '';
+        const labelWithPosition = positionText && !String(photo.photo_label || '').includes(positionText)
+            ? `${photo.photo_label || 'Photo'} (${positionText})`
+            : (photo.photo_label || 'Photo');
         
-        if (isPdf) {
-            pdfDocuments.push({ ...photo, photoUrl, isPdf });
+        if (isPdf || isSor) {
+            fileDocuments.push({ ...photo, photoUrl, isPdf, isSor, photo_label: labelWithPosition });
+        } else if (isOption) {
+            optionImagePhotos.push({ ...photo, photoUrl, isPdf, photo_label: labelWithPosition });
+        } else if (isAdditional) {
+            additionalImagePhotos.push({ ...photo, photoUrl, isPdf, photo_label: labelWithPosition });
         } else {
-            imagePhotos.push({ ...photo, photoUrl, isPdf });
+            imagePhotos.push({ ...photo, photoUrl, isPdf, photo_label: labelWithPosition });
         }
     }
     
-    console.log('Résultat - Images:', imagePhotos.length, 'PDFs:', pdfDocuments.length);
+    logger.log('Résultat - Intervention:', imagePhotos.length, 'Supplémentaires:', additionalImagePhotos.length, 'Options:', optionImagePhotos.length, 'Docs:', fileDocuments.length);
+    latestPhotoBuckets = {
+        intervention: imagePhotos,
+        additional: additionalImagePhotos,
+        option: optionImagePhotos
+    };
+    latestUploadedDocuments = fileDocuments;
     
     // Mettre à jour les compteurs
-    document.querySelector('#photos-count').textContent = `${imagePhotos.length}/11`;
-    document.querySelector('#pdf-count').textContent = pdfDocuments.length;
+    document.querySelector('#photos-count').textContent = `${imagePhotos.length}/13`;
+    document.querySelector('#pdf-count').textContent = fileDocuments.length;
+    
+    // Compteur et section des options
+    const additionalSection = document.getElementById('additional-photos-section');
+    const additionalCountEl = document.querySelector('#additional-photos-count');
+    if (additionalImagePhotos.length > 0) {
+        additionalSection.style.display = '';
+        additionalCountEl.textContent = additionalImagePhotos.length;
+    } else {
+        additionalSection.style.display = 'none';
+    }
+
+    const optionSection = document.getElementById('option-photos-section');
+    const optionCountEl = document.querySelector('#option-photos-count');
+    if (optionImagePhotos.length > 0) {
+        optionSection.style.display = '';
+        optionCountEl.textContent = optionImagePhotos.length;
+    } else {
+        optionSection.style.display = 'none';
+    }
     
     // Rendre les photos
     if (imagePhotos.length === 0) {
@@ -798,7 +978,7 @@ async function renderPhotos(photos, photoValidations = []) {
     } else {
         photosContainer.innerHTML = imagePhotos.map(photo => {
             const validation = validationMap[photo.id];
-            const photoUrl = photo.photoUrl || 'https://via.placeholder.com/160';
+            const photoUrl = photo.photoUrl || "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E";
             
             // CACHE DETAILS FOR MODAL
             window.photoDetailsCache = window.photoDetailsCache || {};
@@ -811,33 +991,7 @@ async function renderPhotos(photos, photoValidations = []) {
                 aiScore: validation ? (validation.ai_score) : (photo.ai_score)
             };
             
-            let statusBadge = '';
-            if (validation) {
-                const statusColors = {
-                    'validated': 'bg-green-500',
-                    'partial': 'bg-yellow-500',
-                    'rejected': 'bg-red-500',
-                    'pending': 'bg-gray-500'
-                };
-                const statusIcons = {
-                    'validated': 'check_circle',
-                    'partial': 'warning',
-                    'rejected': 'cancel',
-                    'pending': 'schedule'
-                };
-                const statusColor = statusColors[validation.validation_status] || 'bg-gray-500';
-                const statusIcon = statusIcons[validation.validation_status] || 'info';
-                
-                const escapedComment = (validation.ai_comment || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                
-                statusBadge = `
-                    <div class="absolute top-2 right-2 ${statusColor} rounded-full p-1.5 text-white shadow-lg cursor-pointer flex items-center justify-center z-10" 
-                         onclick="event.stopPropagation(); showPhotoDetails('${photo.id}')" 
-                         title="${escapedComment || validation.validation_status}">
-                        <span class="material-symbols-outlined text-[12px]">${statusIcon}</span>
-                    </div>
-                `;
-            }
+            const statusBadge = '';
             
             const escapedLabel = (photo.photo_label || 'Photo').replace(/'/g, "\\'");
             const escapedUrl = photoUrl.replace(/'/g, "\\'");
@@ -860,9 +1014,10 @@ async function renderPhotos(photos, photoValidations = []) {
             }
             
             return `
-                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-40 h-40 bg-gray-100 dark:bg-gray-800 border-2 ${cardBorderClass} cursor-pointer transition-shadow duration-300" 
+                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-32 h-32 bg-gray-100 dark:bg-gray-800 border-2 ${cardBorderClass} cursor-pointer transition-shadow duration-300" 
                      onclick="showPhotoDetails('${photo.id}')">
-                    <img alt="${escapedLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${escapedUrl}" onerror="this.src='https://via.placeholder.com/160?text=Erreur+Image'"/>
+                    ${mediaDeleteButtonHtml(photo)}
+                    <img alt="${escapedLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${escapedUrl}" onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E&quot;"/>
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
                     <span class="absolute bottom-2 left-2 text-[10px] font-medium text-white bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm">${escapedLabel}</span>
                     ${statusBadge}
@@ -871,18 +1026,22 @@ async function renderPhotos(photos, photoValidations = []) {
         }).join('');
     }
     
-    // Rendre les PDFs
-    if (pdfDocuments.length === 0) {
+    // Rendre les documents OTDR (PDF + SOR)
+    if (fileDocuments.length === 0) {
         pdfContainer.innerHTML = '<div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark w-full"><span class="material-symbols-outlined text-4xl mb-2 opacity-50">description</span><p class="text-sm">Aucune mesure OTDR</p></div>';
     } else {
-        pdfContainer.innerHTML = pdfDocuments.map(photo => {
-            const escapedLabel = (photo.photo_label || 'Mesure OTDR').replace(/'/g, "\\'");
+        pdfContainer.innerHTML = fileDocuments.map(photo => {
+            const defaultLabel = photo.isSor ? 'Mesure OTDR SOR' : 'Mesure OTDR PDF';
+            const escapedLabel = (photo.photo_label || defaultLabel).replace(/'/g, "\\'");
             const escapedUrl = photo.photoUrl.replace(/'/g, "\\'");
+            const iconName = photo.isSor ? 'dataset' : 'picture_as_pdf';
+            const iconColor = photo.isSor ? 'text-blue-500' : 'text-red-500';
             
             return `
-                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-40 h-40 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 border-2 border-red-200 dark:border-red-800 cursor-pointer flex flex-col items-center justify-center p-4 hover:shadow-lg hover:scale-105 transition-all" 
+                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-32 h-32 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 border-2 border-red-200 dark:border-red-800 cursor-pointer flex flex-col items-center justify-center p-3 hover:shadow-lg hover:scale-105 transition-all" 
                      onclick="window.open('${escapedUrl}', '_blank');">
-                    <span class="material-symbols-outlined text-6xl text-red-500 mb-2 group-hover:scale-110 transition-transform">picture_as_pdf</span>
+                    ${mediaDeleteButtonHtml(photo)}
+                    <span class="material-symbols-outlined text-6xl ${iconColor} mb-2 group-hover:scale-110 transition-transform">${iconName}</span>
                     <span class="text-xs text-center text-text-main-light dark:text-text-main-dark font-semibold line-clamp-2 w-full mb-1">${escapedLabel}</span>
                     <div class="flex items-center gap-1 text-[10px] text-primary font-medium">
                         <span class="material-symbols-outlined text-[12px]">open_in_new</span>
@@ -892,25 +1051,684 @@ async function renderPhotos(photos, photoValidations = []) {
             `;
         }).join('');
     }
+    
+    // Rendre les photos supplémentaires
+    const additionalContainer = document.getElementById('additional-photos-container');
+    if (additionalImagePhotos.length > 0 && additionalContainer) {
+        additionalContainer.innerHTML = additionalImagePhotos.map(photo => {
+            const validation = validationMap[photo.id];
+            const photoUrl = photo.photoUrl || "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E";
+            
+            window.photoDetailsCache = window.photoDetailsCache || {};
+            window.photoDetailsCache[photo.id] = {
+                photoId: photo.id,
+                photoLabel: photo.photo_label || 'Photo supplémentaire',
+                photoUrl: photoUrl,
+                aiComment: validation ? (validation.ai_comment || photo.ai_comment || '') : (photo.ai_comment || ''),
+                validationStatus: validation ? (validation.validation_status || '') : '',
+                aiScore: validation ? (validation.ai_score) : (photo.ai_score)
+            };
+            
+            const statusBadge = '';
+            
+            const escapedLabel = (photo.photo_label || 'Photo supplémentaire').replace(/'/g, "\\'");
+            const escapedUrl = photoUrl.replace(/'/g, "\\'");
+            
+            return `
+                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-32 h-32 bg-gray-100 dark:bg-gray-800 border-2 border-indigo-400 dark:border-indigo-600 cursor-pointer transition-shadow duration-300 hover:shadow-lg" 
+                     onclick="showPhotoDetails('${photo.id}')">
+                    ${mediaDeleteButtonHtml(photo)}
+                    <img alt="${escapedLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${escapedUrl}" onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E&quot;"/>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    <span class="absolute bottom-2 left-2 text-[10px] font-medium text-white bg-indigo-600/80 px-2 py-0.5 rounded backdrop-blur-sm">${escapedLabel}</span>
+                    ${statusBadge}
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Rendre les photos des Options
+    const optionContainer = document.getElementById('option-photos-container');
+    if (optionImagePhotos.length > 0 && optionContainer) {
+        optionContainer.innerHTML = optionImagePhotos.map(photo => {
+            const validation = validationMap[photo.id];
+            const photoUrl = photo.photoUrl || "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E";
+            
+            // CACHE DETAILS FOR MODAL
+            window.photoDetailsCache = window.photoDetailsCache || {};
+            window.photoDetailsCache[photo.id] = {
+                photoId: photo.id,
+                photoLabel: photo.photo_label || 'Option',
+                photoUrl: photoUrl,
+                aiComment: validation ? (validation.ai_comment || photo.ai_comment || '') : (photo.ai_comment || ''),
+                validationStatus: validation ? (validation.validation_status || '') : '',
+                aiScore: validation ? (validation.ai_score) : (photo.ai_score)
+            };
+            
+            const statusBadge = '';
+            
+            const escapedLabel = (photo.photo_label || 'Option').replace(/'/g, "\\'");
+            const escapedUrl = photoUrl.replace(/'/g, "\\'");
+            
+            // Option photos have an amber/orange border to distinguish them
+            return `
+                <div class="snap-start shrink-0 relative group rounded-xl overflow-hidden w-32 h-32 bg-gray-100 dark:bg-gray-800 border-2 border-amber-400 dark:border-amber-600 cursor-pointer transition-shadow duration-300 hover:shadow-lg" 
+                     onclick="showPhotoDetails('${photo.id}')">
+                    ${mediaDeleteButtonHtml(photo)}
+                    <img alt="${escapedLabel}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${escapedUrl}" onerror="this.src=&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Crect width=%27160%27 height=%27160%27 fill=%27%23ddd%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23999%27 font-size=%2714%27 font-family=%27sans-serif%27%3EPhoto%3C/text%3E%3C/svg%3E&quot;"/>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    <span class="absolute bottom-2 left-2 text-[10px] font-medium text-white bg-amber-600/80 px-2 py-0.5 rounded backdrop-blur-sm">${escapedLabel}</span>
+                    ${statusBadge}
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+function _extractFileNameFromPath(pathValue, fallback = 'document') {
+    const path = `${pathValue || ''}`.trim();
+    if (!path) return fallback;
+    const parts = path.split('/');
+    return parts[parts.length - 1] || fallback;
+}
+
+function _downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+}
+
+async function downloadAllUploadedDocs() {
+    const btn = document.getElementById('pdfAllDocsBtn');
+    const original = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Préparation...';
+    }
+
+    try {
+        const docs = Array.isArray(latestUploadedDocuments) ? latestUploadedDocuments : [];
+        if (!docs.length) {
+            alert('Aucun fichier PDF/SOR disponible pour cette intervention.');
+            return;
+        }
+
+        let downloaded = 0;
+        for (const item of docs) {
+            try {
+                const fileName = _extractFileNameFromPath(item.storage_path, item.isSor ? 'mesure.sor' : 'mesure.pdf');
+                const response = await fetch(item.photoUrl);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const blob = await response.blob();
+                _downloadBlob(blob, fileName);
+                downloaded += 1;
+                await new Promise((resolve) => setTimeout(resolve, 120));
+            } catch (e) {
+                console.warn('Téléchargement document échoué:', item?.storage_path, e);
+            }
+        }
+
+        if (!downloaded) {
+            alert('Aucun document n’a pu être téléchargé.');
+        } else {
+            alert(`${downloaded} document(s) téléchargé(s).`);
+        }
+        closePdfChoiceModal();
+    } catch (error) {
+        console.error('Erreur téléchargement documents:', error);
+        alert('Erreur lors du téléchargement des documents.');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = original;
+        }
+    }
+}
+
+function openPdfChoiceModal() {
+    const modal = document.getElementById('pdfChoiceModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closePdfChoiceModal() {
+    const modal = document.getElementById('pdfChoiceModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function _getJsPDF() {
+    return (window.jspdf && window.jspdf.jsPDF) || window.jsPDF || null;
+}
+
+function _loadScript(url) {
+    return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+    });
+}
+
+async function _ensureJsPDF() {
+    if (_getJsPDF()) return _getJsPDF();
+    const cdns = [
+        'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js',
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js'
+    ];
+    for (const url of cdns) {
+        try {
+            await _loadScript(url);
+            const cls = _getJsPDF();
+            if (cls) return cls;
+        } catch (e) {
+            logger.warn('CDN jsPDF indisponible:', url);
+        }
+    }
+    throw new Error('Impossible de charger jsPDF');
+}
+
+function _pdfFileSafe(value, fallback = 'rapport') {
+    return `${value || ''}`.trim().replace(/[^\w\-]+/g, '_') || fallback;
+}
+
+function _pdfAddFooter(doc, mandate) {
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p++) {
+        doc.setPage(p);
+        doc.setFontSize(8);
+        doc.setTextColor(140, 140, 140);
+        doc.text(`AGTelecom - ${mandate}`, 12, pageH - 8);
+        doc.text('Généré par connectfiber.ch', pageW / 2, pageH - 8, { align: 'center' });
+        doc.text(`Page ${p}/${totalPages}`, pageW - 12, pageH - 8, { align: 'right' });
+    }
+}
+
+async function _pdfAddHeader(doc, title) {
+    const pageW = doc.internal.pageSize.getWidth();
+    const now = new Date();
+    const marginL = 12;
+
+    try {
+        const logoCandidates = [
+            './logo.jpeg',
+            '../logo.jpeg',
+            `${window.location.origin}/logo.jpeg`,
+            `${window.location.origin}/appmobile/1/logo.jpeg`,
+            'https://agtelecom.connectfiber.ch/logo.jpeg'
+        ];
+
+        let logoImg = null;
+        for (const src of logoCandidates) {
+            try {
+                const loaded = await new Promise((resolve, reject) => {
+                    const img = new Image();
+                    // Evite les erreurs CORS quand on est sur la meme origine.
+                    if (/^https?:\/\//i.test(src) && !src.startsWith(window.location.origin)) {
+                        img.crossOrigin = 'anonymous';
+                    }
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('logo load failed'));
+                    img.src = src;
+                });
+                logoImg = loaded;
+                break;
+            } catch (_) {
+                // Essayer le prochain chemin.
+            }
+        }
+        if (!logoImg) throw new Error('Logo indisponible');
+
+        const ratio = logoImg.width / logoImg.height;
+        const logoH = 16;
+        const logoW = logoH * ratio;
+        doc.addImage(logoImg, 'JPEG', marginL, 9, logoW, logoH);
+    } catch (e) {
+        logger.warn('Logo PDF non chargé:', e);
+    }
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(19, 91, 236);
+    doc.text('AGTelecom', pageW - 12, 12, { align: 'right' });
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(35, 35, 35);
+    doc.text(title, marginL, 24);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(110, 110, 110);
+    doc.text(
+        `Genere le ${now.toLocaleDateString('fr-CH')} ${now.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' })}`,
+        pageW - 12,
+        17,
+        { align: 'right' }
+    );
+    doc.setDrawColor(220, 220, 220);
+    doc.line(12, 28, pageW - 12, 28);
+}
+
+function _pdfSetHiddenMetadata(doc, reportType, mandate) {
+    const techNote = document.getElementById('technician-notes')?.textContent || '';
+    const hiddenPayload = {
+        report_type: reportType,
+        mandate_number: mandate,
+        technician_note: techNote,
+        materials_total_chf: Number(latestMaterialsTotal || 0).toFixed(2)
+    };
+    if (typeof doc.setProperties === 'function') {
+        doc.setProperties({
+            title: `${reportType} - ${mandate}`,
+            subject: 'Rapport intervention AGTelecom',
+            author: 'AGTelecom',
+            creator: 'connectfiber.ch',
+            keywords: `hidden_meta:${JSON.stringify(hiddenPayload).slice(0, 900)}`
+        });
+    }
+}
+
+async function _pdfResolveMandateTechnicianName() {
+    const intervention = window.currentIntervention || {};
+    const appointment = window.currentAppointment || {};
+    const technicianId = intervention.technician_id || intervention.employee_id || appointment.employee_id || null;
+    if (!technicianId) {
+        return intervention.technician_name || intervention.employee_name || appointment.technician_name || appointment.employee_name || '-';
+    }
+    if (!window.supabase) return '-';
+    try {
+        const { data, error } = await window.supabase
+            .from('employees')
+            .select('first_name, last_name')
+            .eq('id', technicianId)
+            .single();
+        if (!error && data) {
+            const fullName = `${data.first_name || ''} ${data.last_name || ''}`.trim();
+            if (fullName) return fullName;
+        }
+    } catch (e) {
+        logger.warn('Impossible de résoudre le technicien du mandat:', e);
+    }
+    return intervention.technician_name || intervention.employee_name || appointment.technician_name || appointment.employee_name || '-';
+}
+
+async function _pdfLoadImage(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image non chargee'));
+        img.src = src;
+    });
+}
+
+// Compression "propre": on garde une bonne qualite visuelle tout en reduisant fortement le poids PDF.
+function _pdfToCompressedJpegDataUrl(img, opts = {}) {
+    const maxSide = Number(opts.maxSide || 1800);
+    const quality = Math.min(0.95, Math.max(0.7, Number(opts.quality || 0.84)));
+    const srcW = Math.max(1, Number(img.naturalWidth || img.width || 1));
+    const srcH = Math.max(1, Number(img.naturalHeight || img.height || 1));
+    const scale = Math.min(1, maxSide / Math.max(srcW, srcH));
+    const targetW = Math.max(1, Math.round(srcW * scale));
+    const targetH = Math.max(1, Math.round(srcH * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, targetW, targetH);
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+    return canvas.toDataURL('image/jpeg', quality);
+}
+
+async function _pdfDrawPhotoGrid(doc, title, photos, startY, pageHeaderTitle = '') {
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 12;
+    const colGap = 6;
+    const cardW = (pageW - margin * 2 - colGap) / 2;
+    const cardH = cardW * 0.72;
+    let y = startY;
+    let col = 0;
+
+    if (!photos || photos.length === 0) return y;
+
+    const drawSectionTitle = () => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(35, 35, 35);
+        doc.text(title, margin, y);
+        y += 9; // marge de sécurité pour éviter tout chevauchement avec les labels photo
+    };
+
+    drawSectionTitle();
+
+    for (let i = 0; i < photos.length; i++) {
+        const p = photos[i];
+        const x = margin + col * (cardW + colGap);
+        const needed = 6 + cardH + 4;
+        if (y + needed > pageH - 16 && col === 0) {
+            doc.addPage();
+            if (pageHeaderTitle) {
+                await _pdfAddHeader(doc, pageHeaderTitle);
+                y = 34;
+            } else {
+                y = 16;
+            }
+            drawSectionTitle();
+        }
+
+        doc.setFontSize(8);
+        doc.setTextColor(70, 70, 70);
+        doc.text(`${i + 1}. ${p.photo_label || 'Photo'}`, x, y);
+        doc.setDrawColor(220, 220, 220);
+        doc.roundedRect(x, y + 2, cardW, cardH, 1, 1, 'S');
+
+        try {
+            const img = await _pdfLoadImage(p.photoUrl);
+            const ratio = img.width / img.height;
+            let drawW = cardW;
+            let drawH = drawW / ratio;
+            if (drawH > cardH) {
+                drawH = cardH;
+                drawW = drawH * ratio;
+            }
+            const dx = x + (cardW - drawW) / 2;
+            const compressedDataUrl = _pdfToCompressedJpegDataUrl(img, { maxSide: 1800, quality: 0.84 });
+            if (compressedDataUrl) {
+                doc.addImage(compressedDataUrl, 'JPEG', dx, y + 2, drawW, drawH);
+            } else {
+                doc.addImage(img, 'JPEG', dx, y + 2, drawW, drawH);
+            }
+        } catch (_) {
+            doc.setFontSize(7);
+            doc.setTextColor(150, 150, 150);
+            doc.text('Image indisponible', x + cardW / 2, y + 2 + cardH / 2, { align: 'center' });
+        }
+
+        col += 1;
+        if (col > 1) {
+            col = 0;
+            y += cardH + 10;
+        }
+    }
+    if (col !== 0) y += cardH + 10;
+    return y;
+}
+
+async function _buildInterventionPdfDoc() {
+    const JsPDF = await _ensureJsPDF();
+    const doc = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+    await _pdfAddHeader(doc, 'Rapport d\'intervention FTTH');
+    let y = 34;
+    const mandate = document.getElementById('mandate-number')?.textContent || '-';
+    const pto = document.getElementById('ref-pto')?.textContent || '-';
+    const client = document.getElementById('client-name')?.textContent || '-';
+    const addr = document.getElementById('client-address')?.textContent || '-';
+    const technician = await _pdfResolveMandateTechnicianName();
+    const f1 = document.getElementById('fibre-1')?.textContent || '-';
+    const f2 = document.getElementById('fibre-2')?.textContent || '-';
+    const f3 = document.getElementById('fibre-3')?.textContent || '-';
+    const f4 = document.getElementById('fibre-4')?.textContent || '-';
+
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Informations générales', 12, y);
+    y += 6;
+    doc.setFont('helvetica', 'normal');
+    const lines = [
+        `Mandat: ${mandate}`,
+        `Technicien: ${technician}`,
+        `Client: ${client}`,
+        `Adresse: ${addr}`,
+        `OTO: ${pto}`,
+        `Fibres: ${f1} / ${f2} / ${f3} / ${f4}`
+    ];
+    lines.forEach((line) => {
+        const wrapped = doc.splitTextToSize(line, 182);
+        doc.text(wrapped, 12, y);
+        y += wrapped.length * 4.6;
+    });
+    y += 2;
+    y = await _pdfDrawPhotoGrid(doc, 'Photos intervention', latestPhotoBuckets.intervention, y, 'Rapport d\'intervention FTTH');
+    y = await _pdfDrawPhotoGrid(doc, 'Photos supplémentaires', latestPhotoBuckets.additional, y, 'Rapport d\'intervention FTTH');
+    _pdfSetHiddenMetadata(doc, 'intervention', mandate);
+    _pdfAddFooter(doc, mandate);
+    return {
+        doc,
+        mandate,
+        filename: `Intervention_${_pdfFileSafe(mandate, 'rapport')}.pdf`,
+        metadata: {
+            appointment_id: window.currentAppointment?.id || null,
+            mandate_number: mandate,
+            activity: window.currentIntervention?.activity || window.currentAppointment?.activity || null,
+            canton: window.currentIntervention?.canton || window.currentAppointment?.canton || null,
+            city: window.currentIntervention?.city || window.currentAppointment?.city || null,
+            address: window.currentIntervention?.address || window.currentAppointment?.address || addr,
+            document_type: 'intervention'
+        }
+    };
+}
+
+async function _buildOptionsPdfDoc() {
+    const JsPDF = await _ensureJsPDF();
+    const doc = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+    await _pdfAddHeader(doc, 'Rapport positions additionnelles');
+    let y = 34;
+    const mandate = document.getElementById('mandate-number')?.textContent || '-';
+    const technician = await _pdfResolveMandateTechnicianName();
+    const addr = document.getElementById('client-address')?.textContent || '-';
+    const optionPhotosRaw = latestPhotoBuckets.option || [];
+    const optionPhotos = optionPhotosRaw.map((p) => {
+        const rawCode = (p?.photo_type || '').startsWith('option-')
+            ? (p.photo_type || '').replace(/^option-/, '')
+            : ((p?.metadata?.option_code || p?.metadata?.position_code || '') + '');
+        const code = rawCode.trim();
+        const title = `${p?.metadata?.position || p?.metadata?.option_position || p?.photo_label || 'Option'}`.trim();
+        const merged = code ? `${code} - ${title}` : title;
+        return { ...p, photo_label: merged };
+    });
+
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Informations additionnelles', 12, y);
+    y += 6;
+    doc.setFont('helvetica', 'normal');
+    const infoLines = [
+        `Mandat: ${mandate}`,
+        `Technicien: ${technician}`,
+        `Adresse: ${addr}`,
+        `Nombre de photos optionnelles: ${optionPhotos.length}`
+    ];
+    infoLines.forEach((line) => {
+        const wrapped = doc.splitTextToSize(line, 182);
+        doc.text(wrapped, 12, y);
+        y += wrapped.length * 4.6;
+    });
+    y += 2;
+
+    if (optionPhotos.length === 0) {
+        doc.setTextColor(120, 120, 120);
+        doc.text('Aucune position additionnelle trouvée.', 12, y);
+    } else {
+        y = await _pdfDrawPhotoGrid(doc, 'Options complémentaires', optionPhotos, y, 'Rapport positions additionnelles');
+    }
+
+    _pdfSetHiddenMetadata(doc, 'positions_additionnelles', mandate);
+    _pdfAddFooter(doc, mandate);
+    return {
+        doc,
+        mandate,
+        optionPhotosCount: optionPhotos.length,
+        filename: `Options_${_pdfFileSafe(mandate, 'rapport')}.pdf`,
+        metadata: {
+            appointment_id: window.currentAppointment?.id || null,
+            mandate_number: mandate,
+            activity: window.currentIntervention?.activity || window.currentAppointment?.activity || null,
+            canton: window.currentIntervention?.canton || window.currentAppointment?.canton || null,
+            city: window.currentIntervention?.city || window.currentAppointment?.city || null,
+            address: window.currentIntervention?.address || window.currentAppointment?.address || addr,
+            document_type: 'options'
+        }
+    };
+}
+
+async function generateInterventionPdf() {
+    const btn = document.getElementById('pdfInterventionBtn');
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Génération...';
+    try {
+        const payload = await _buildInterventionPdfDoc();
+        payload.doc.save(payload.filename);
+        closePdfChoiceModal();
+    } catch (error) {
+        console.error('Erreur génération PDF intervention:', error);
+        alert('Erreur PDF intervention: ' + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+    }
+}
+
+async function generateOptionsPdf() {
+    const btn = document.getElementById('pdfOptionsBtn');
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Génération...';
+    try {
+        const payload = await _buildOptionsPdfDoc();
+        payload.doc.save(payload.filename);
+        closePdfChoiceModal();
+    } catch (error) {
+        console.error('Erreur génération PDF options:', error);
+        alert('Erreur PDF options: ' + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+    }
 }
 
 // ===== RENDER MATERIALS =====
-function renderMaterials(materials) {
+// Cache des prix en mémoire pour éviter les requêtes répétées
+let _inventoryPriceCache = null;
+const PRICE_CACHE_KEY = 'inventory_prices_cache';
+const PRICE_CACHE_DURATION = 24 * 60 * 60 * 1000; // 24h
+
+function getCachedPrices() {
+    // D'abord vérifier le cache mémoire
+    if (_inventoryPriceCache) return _inventoryPriceCache;
+    // Puis localStorage
+    try {
+        const cached = localStorage.getItem(PRICE_CACHE_KEY);
+        if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Date.now() - parsed.timestamp < PRICE_CACHE_DURATION) {
+                _inventoryPriceCache = parsed.data;
+                return parsed.data;
+            }
+        }
+    } catch(e) {}
+    return null;
+}
+
+function setCachedPrices(priceMap) {
+    _inventoryPriceCache = priceMap;
+    try {
+        localStorage.setItem(PRICE_CACHE_KEY, JSON.stringify({
+            data: priceMap,
+            timestamp: Date.now()
+        }));
+    } catch(e) {}
+}
+
+async function renderMaterials(materials) {
     const container = document.getElementById('materials-container');
     
     if (!materials || materials.length === 0) {
+        latestMaterialsTotal = 0;
         container.innerHTML = '<div class="text-center py-8 text-text-sub-light dark:text-text-sub-dark"><span class="material-symbols-outlined text-4xl mb-2 opacity-50">inventory_2</span><p class="text-sm">Aucun matériel utilisé</p></div>';
         return;
     }
     
-    container.innerHTML = materials.map((material, index) => `
+    // Charger les prix : cache d'abord, puis Supabase si nécessaire
+    let priceMap = getCachedPrices() || {};
+    const refs = materials.map(m => m.reference).filter(Boolean);
+    const missingRefs = refs.filter(r => !(r in priceMap));
+    
+    if (missingRefs.length > 0 && window.supabase) {
+        try {
+            const { data: items } = await window.supabase
+                .from('inventory_items')
+                .select('reference, price')
+                .in('reference', missingRefs);
+            if (items) {
+                items.forEach(item => {
+                    priceMap[item.reference] = parseFloat(item.price) || 0;
+                });
+                setCachedPrices(priceMap);
+            }
+        } catch (e) {
+            logger.warn('Impossible de charger les prix:', e);
+        }
+    }
+    
+    // Calculer le total
+    let totalPrice = 0;
+    const materialsWithPrice = materials.map(material => {
+        const unitPrice = priceMap[material.reference] || 0;
+        const qty = material.quantity || 1;
+        const lineTotal = unitPrice * qty;
+        totalPrice += lineTotal;
+        return { ...material, unitPrice, lineTotal };
+    });
+    latestMaterialsTotal = totalPrice;
+    
+    // Rendu des lignes
+    let html = materialsWithPrice.map((material, index) => `
         <div class="flex items-center justify-between p-4 ${index < materials.length - 1 ? 'border-b border-border-light dark:border-border-dark' : ''}">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-xs font-bold text-text-sub-light dark:text-text-sub-dark">${material.quantity || '1'}</div>
-                <span class="text-sm font-medium text-text-main-light dark:text-text-main-dark">${material.name || material.reference || 'Matériel'}</span>
+                <div class="w-8 h-8 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">${material.quantity || '1'}</div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-medium text-text-main-light dark:text-text-main-dark">${material.name || material.reference || 'Matériel'}</span>
+                    ${material.reference ? `<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark">Réf: ${material.reference}</span>` : ''}
+                </div>
+            </div>
+            <div class="flex flex-col items-end">
+                ${material.unitPrice > 0 ? `
+                    <span class="text-xs font-semibold text-text-main-light dark:text-text-main-dark">${material.lineTotal.toFixed(2)} CHF</span>
+                    <span class="text-[10px] text-text-sub-light dark:text-text-sub-dark">${material.unitPrice.toFixed(2)} × ${material.quantity || 1}</span>
+                ` : `
+                    <span class="text-[10px] text-text-sub-light dark:text-text-sub-dark italic">Prix N/A</span>
+                `}
             </div>
         </div>
     `).join('');
+    
+    // Barre de total
+    html += `
+        <div class="flex items-center justify-between p-4 bg-primary/5 dark:bg-primary/10 border-t-2 border-primary/20">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-lg">receipt_long</span>
+                <span class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Total matériel</span>
+            </div>
+            <span class="text-base font-bold text-primary">${totalPrice.toFixed(2)} CHF</span>
+        </div>
+    `;
+    
+    container.innerHTML = html;
 }
 
 // ===== ACTIONS =====
@@ -1067,6 +1885,517 @@ function callClient() {
     }
 }
 
+function _normalizeTextKey(value) {
+    return `${value || ''}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+}
+
+function normalizeProductionPricingConfig(raw) {
+    if (raw && raw.version === 3) {
+        return {
+            version: 3,
+            activities: Array.isArray(raw.activities)
+                ? raw.activities.map((a) => ({
+                    key: a.key || _normalizeTextKey(a.label) || 'activity',
+                    label: a.label || a.key || 'Activité',
+                    base_price: Number(a.base_price || 0),
+                    options: Array.isArray(a.options) ? a.options.map((o, idx) => ({
+                        key: o.key || `position_${idx + 1}`,
+                        label: o.label || o.key || `Position ${idx + 1}`,
+                        price: Number(o.price || 0)
+                    })) : []
+                }))
+                .map((a) => {
+                    if (!_isFtthPricingActivity(a.key)) return { ...a, options: [] };
+                    return a.options.length ? a : { ...a, options: FTTH_OPTIONS_CATALOG.map((o) => ({ ...o })) };
+                })
+                : [...DEFAULT_PRODUCTION_PRICING.activities]
+        };
+    }
+
+    if (raw && raw.version === 2) {
+        const sharedOptions = Array.isArray(raw.options) ? raw.options : [];
+        return {
+            version: 3,
+            activities: (Array.isArray(raw.activities) ? raw.activities : DEFAULT_PRODUCTION_PRICING.activities)
+                .filter((a) => a && a.key !== 'col_montante')
+                .map((a) => ({
+                    key: a.key || _normalizeTextKey(a.label) || 'activity',
+                    label: a.label || a.key || 'Activité',
+                    base_price: Number(a.price || 0),
+                    options: _isFtthPricingActivity(a.key)
+                        ? sharedOptions.map((o, idx) => ({
+                        key: o.key || `position_${idx + 1}`,
+                        label: o.label || o.key || `Position ${idx + 1}`,
+                        price: Number(o.price || 0)
+                        }))
+                        : []
+                }))
+        };
+    }
+
+    const legacyMap = {
+        fio_multinet: Number(raw?.swisscom || 0),
+        fio_circet: Number(raw?.ftth_fr || 0),
+        swiss4net: Number(raw?.swiss4net || 0),
+        rollout: Number(raw?.rollout || 0),
+        manchon: Number(raw?.manchon || 0)
+    };
+
+    const activities = DEFAULT_PRODUCTION_PRICING.activities.map((a) => ({
+        ...a,
+        base_price: Number.isFinite(legacyMap[a.key]) ? legacyMap[a.key] : Number(a.base_price || 0),
+        options: _isFtthPricingActivity(a.key) ? FTTH_OPTIONS_CATALOG.map((o) => ({ ...o })) : []
+    }));
+
+    return { version: 3, activities };
+}
+
+async function loadProductionPricingConfig() {
+    if (!window.supabase) return productionPricingConfig;
+    try {
+        const { data, error } = await window.supabase
+            .from('app_settings')
+            .select('setting_value')
+            .eq('setting_key', 'production_prices')
+            .maybeSingle();
+        if (error && error.code !== 'PGRST116') throw error;
+        productionPricingConfig = normalizeProductionPricingConfig(data?.setting_value || null);
+    } catch (e) {
+        logger.warn('Chargement tarifs production impossible, fallback par défaut:', e);
+        productionPricingConfig = JSON.parse(JSON.stringify(DEFAULT_PRODUCTION_PRICING));
+    }
+    return productionPricingConfig;
+}
+
+function getProductionActivityByKey(key) {
+    return (productionPricingConfig.activities || []).find((a) => a.key === key) || null;
+}
+
+function computeDetectedProductionOptions() {
+    const activityKey = document.getElementById('productionActivity')?.value || '';
+    if (!_isFtthPricingActivity(activityKey)) {
+        detectedProductionOptions = [];
+        return;
+    }
+
+    const source = latestPhotoBuckets.option || [];
+    const counter = {};
+    source.forEach((photo) => {
+        const rawName = photo?.metadata?.position || photo?.metadata?.option_position || photo?.photo_label || 'Option';
+        const displayName = `${rawName}`.trim() || 'Option';
+        const norm = _normalizeTextKey(displayName);
+        if (!norm) return;
+        if (!counter[norm]) counter[norm] = { key: norm, label: displayName, qty: 0 };
+        counter[norm].qty += 1;
+    });
+
+    const optionsConfig = getProductionActivityByKey(activityKey)?.options || [];
+    detectedProductionOptions = Object.values(counter).map((item) => {
+        const cfg = optionsConfig.find((o) => _normalizeTextKey(o.key) === item.key || _normalizeTextKey(o.label) === item.key);
+        return {
+            key: item.key,
+            label: item.label,
+            qty: item.qty,
+            unitPrice: Number(cfg?.price || 0),
+            selected: true
+        };
+    });
+}
+
+function renderDetectedProductionOptions() {
+    const container = document.getElementById('productionOptionsList');
+    const totalEl = document.getElementById('productionOptionsTotal');
+    if (!container || !totalEl) return;
+
+    if (!detectedProductionOptions.length) {
+        container.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400">Aucune option détectée.</p>';
+        totalEl.textContent = '+0.00 CHF';
+        return;
+    }
+
+    container.innerHTML = detectedProductionOptions.map((item, idx) => `
+        <label class="flex items-center justify-between gap-3 rounded-md border border-gray-200 dark:border-gray-700 px-2 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary" data-option-idx="${idx}" ${item.selected ? 'checked' : ''} />
+                <span class="text-xs text-gray-700 dark:text-gray-200 truncate">${item.label} (x${item.qty})</span>
+            </div>
+            <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">${(item.unitPrice * item.qty).toFixed(2)} CHF</span>
+        </label>
+    `).join('');
+
+    container.querySelectorAll('input[data-option-idx]').forEach((el) => {
+        el.addEventListener('change', (evt) => {
+            const idx = Number(evt.target.getAttribute('data-option-idx'));
+            if (!Number.isNaN(idx) && detectedProductionOptions[idx]) {
+                detectedProductionOptions[idx].selected = evt.target.checked;
+                recalculateProductionAmount();
+            }
+        });
+    });
+}
+
+function renderProductionActivitySelect(preferredLabel = '') {
+    const select = document.getElementById('productionActivity');
+    if (!select) return;
+    const items = productionPricingConfig.activities || [];
+    select.innerHTML = '<option value="">Selectionner</option>' + items.map((a) => (
+        `<option value="${a.key}">${a.label}</option>`
+    )).join('');
+
+    const normalizedPreferred = _normalizeTextKey(preferredLabel);
+    const best = items.find((a) => _normalizeTextKey(a.label) === normalizedPreferred || _normalizeTextKey(a.key) === normalizedPreferred);
+    if (best) select.value = best.key;
+
+    select.onchange = () => {
+        computeDetectedProductionOptions();
+        renderDetectedProductionOptions();
+        recalculateProductionAmount();
+    };
+}
+
+function recalculateProductionAmount() {
+    const activityKey = document.getElementById('productionActivity')?.value || '';
+    const amountInput = document.getElementById('productionAmount');
+    const totalEl = document.getElementById('productionOptionsTotal');
+    if (!amountInput || !totalEl) return;
+
+    const activityPrice = Number(getProductionActivityByKey(activityKey)?.base_price || 0);
+    const optionsTotal = detectedProductionOptions
+        .filter((o) => o.selected)
+        .reduce((sum, o) => sum + (Number(o.unitPrice || 0) * Number(o.qty || 0)), 0);
+    totalEl.textContent = `+${optionsTotal.toFixed(2)} CHF`;
+    amountInput.value = (activityPrice + optionsTotal).toFixed(2);
+}
+
+function getTechnicianIdForProduction() {
+    const intervention = window.currentIntervention || {};
+    const appointment = window.currentAppointment || {};
+    return intervention.technician_id || intervention.employee_id || appointment.employee_id || null;
+}
+
+async function openProductionModal() {
+    if (!canEdit || !currentInterventionId) return;
+    if (currentUserRole !== 'admin') {
+        alert('Accès réservé aux admins (tarifs confidentiels).');
+        return;
+    }
+
+    const intervention = window.currentIntervention || {};
+    const technicianId = getTechnicianIdForProduction();
+    if (!technicianId) {
+        alert('Technicien introuvable pour cette intervention. Impossible d\'ajouter en production.');
+        return;
+    }
+
+    const dateInput = document.getElementById('productionDate');
+    const amountInput = document.getElementById('productionAmount');
+    const notesInput = document.getElementById('productionNotes');
+    const onHoldInput = document.getElementById('productionOnHold');
+    const cantonInput = document.getElementById('productionCanton');
+
+    await loadProductionPricingConfig();
+    renderProductionActivitySelect(intervention.activity || '');
+    computeDetectedProductionOptions();
+    renderDetectedProductionOptions();
+
+    dateInput.value = new Date().toISOString().split('T')[0];
+    amountInput.value = '';
+    const optionsText = detectedProductionOptions.length
+        ? ` | Options: ${detectedProductionOptions.map((o) => `${o.label} x${o.qty}`).join(', ')}`
+        : '';
+    notesInput.value = intervention.mandate_number ? `Mandat: ${intervention.mandate_number}${optionsText}` : optionsText.replace(/^ \| /, '');
+    onHoldInput.checked = intervention.status === 'blocked';
+    cantonInput.value = '';
+    recalculateProductionAmount();
+
+    document.getElementById('productionModal').classList.remove('hidden');
+}
+
+function closeProductionModal() {
+    const modal = document.getElementById('productionModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+async function addToProductionFromModal(event) {
+    event.preventDefault();
+
+    const technicianId = getTechnicianIdForProduction();
+    if (!technicianId) {
+        alert('Technicien introuvable. Veuillez recharger la page.');
+        return;
+    }
+
+    const date = document.getElementById('productionDate').value;
+    const activityKey = document.getElementById('productionActivity').value.trim();
+    const amount = parseFloat(document.getElementById('productionAmount').value);
+    const canton = document.getElementById('productionCanton').value.trim() || null;
+    const baseNotes = document.getElementById('productionNotes').value.trim() || '';
+    const isOnHold = document.getElementById('productionOnHold').checked;
+    const activityLabel = getProductionActivityByKey(activityKey)?.label || activityKey;
+    const selectedOptionNotes = detectedProductionOptions
+        .filter((o) => o.selected)
+        .map((o) => `${o.label} x${o.qty}`);
+    const notes = [baseNotes, selectedOptionNotes.length ? `Positions: ${selectedOptionNotes.join(', ')}` : '']
+        .filter(Boolean)
+        .join('\n');
+
+    if (!date) {
+        alert('Veuillez renseigner une date.');
+        return;
+    }
+    if (!activityLabel) {
+        alert('Veuillez renseigner une activité.');
+        return;
+    }
+    if (isNaN(amount)) {
+        alert('Veuillez renseigner un montant CHF valide.');
+        return;
+    }
+
+    try {
+        const { error } = await window.supabase
+            .from('interventions')
+            .insert({
+                employee_id: technicianId,
+                date: date,
+                canton: canton,
+                activity: activityLabel,
+                amount_chf: amount,
+                is_on_hold: isOnHold,
+                notes: notes
+            });
+
+        if (error) throw error;
+
+        closeProductionModal();
+
+        const notification = document.createElement('div');
+        notification.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2 animate-fade-in';
+        notification.innerHTML = `
+            <span class="material-symbols-outlined">add_chart</span>
+            <span class="font-semibold">Ajouté à la production</span>
+        `;
+        document.body.appendChild(notification);
+        setTimeout(() => {
+            notification.classList.add('animate-fade-out');
+            setTimeout(() => notification.remove(), 300);
+        }, 1800);
+    } catch (error) {
+        console.error('Erreur ajout production:', error);
+        alert('Erreur lors de l\'ajout à la production.');
+    }
+}
+
+function fillValidatorNameInNotes() {
+    const notesInput = document.getElementById('productionNotes');
+    if (!notesInput) return;
+    notesInput.value = currentValidatorName || '';
+}
+
+function getProductionDateForIntervention() {
+    const intervention = window.currentIntervention || {};
+    const appointment = window.currentAppointment || {};
+    if (appointment?.date) return appointment.date;
+    if (intervention?.created_at) return `${intervention.created_at}`.split('T')[0];
+    return new Date().toISOString().split('T')[0];
+}
+
+function resolveProductionActivityKey(preferredValue = '') {
+    const normalizedPreferred = _normalizeTextKey(preferredValue);
+    const items = productionPricingConfig.activities || [];
+    const matched = items.find((a) =>
+        _normalizeTextKey(a.key) === normalizedPreferred ||
+        _normalizeTextKey(a.label) === normalizedPreferred
+    );
+    return matched?.key || '';
+}
+
+function computeProductionAmountForActivity(activityKey) {
+    const basePrice = Number(getProductionActivityByKey(activityKey)?.base_price || 0);
+    const optionsTotal = detectedProductionOptions
+        .filter((o) => o.selected)
+        .reduce((sum, o) => sum + (Number(o.unitPrice || 0) * Number(o.qty || 0)), 0);
+    return {
+        amount: Number((basePrice + optionsTotal).toFixed(2)),
+        optionsTotal: Number(optionsTotal.toFixed(2))
+    };
+}
+
+async function upsertProductionForValidatedIntervention() {
+    const intervention = window.currentIntervention || {};
+    const appointment = window.currentAppointment || {};
+    const technicianId = getTechnicianIdForProduction();
+    if (!technicianId) throw new Error('Technicien introuvable pour la production automatique.');
+
+    await loadProductionPricingConfig();
+    const activityKey = resolveProductionActivityKey(intervention.activity || appointment.activity || '');
+    const activityLabel = getProductionActivityByKey(activityKey)?.label || intervention.activity || appointment.activity || '';
+    if (!activityLabel) throw new Error('Activité introuvable pour la production automatique.');
+
+    computeDetectedProductionOptions();
+    const selectedOptionNotes = detectedProductionOptions
+        .filter((o) => o.selected)
+        .map((o) => `${o.label} x${o.qty}`);
+    const amountData = computeProductionAmountForActivity(activityKey);
+    const date = getProductionDateForIntervention();
+    const mandate = intervention.mandate_number || appointment.mandate_number || '';
+
+    const noteParts = [];
+    if (mandate) noteParts.push(`Mandat: ${mandate}`);
+    noteParts.push('Auto-validation chef');
+    if (selectedOptionNotes.length) {
+        noteParts.push(`Positions: ${selectedOptionNotes.join(', ')}`);
+    }
+    if (currentValidatorName) {
+        noteParts.push(`Validé par: ${currentValidatorName}`);
+    }
+    const finalNotes = noteParts.join('\n');
+
+    // Anti-doublon: si une ligne de production existe déjà pour ce mandat + technicien,
+    // on met à jour la ligne au lieu d'en insérer une nouvelle.
+    let existingProduction = null;
+    if (mandate) {
+        const { data: existingRows, error: existingError } = await window.supabase
+            .from('interventions')
+            .select('id, notes')
+            .eq('employee_id', technicianId)
+            .ilike('notes', `%Mandat: ${mandate}%`)
+            .order('created_at', { ascending: false })
+            .limit(1);
+        if (existingError) throw existingError;
+        existingProduction = existingRows?.[0] || null;
+    }
+
+    const payload = {
+        employee_id: technicianId,
+        date,
+        canton: intervention.canton || appointment.canton || null,
+        activity: activityLabel,
+        amount_chf: amountData.amount,
+        is_on_hold: false,
+        notes: finalNotes
+    };
+
+    if (existingProduction?.id) {
+        const { error: updateError } = await window.supabase
+            .from('interventions')
+            .update(payload)
+            .eq('id', existingProduction.id);
+        if (updateError) throw updateError;
+        return { mode: 'update', amount: amountData.amount };
+    }
+
+    const { error: insertError } = await window.supabase
+        .from('interventions')
+        .insert(payload);
+    if (insertError) throw insertError;
+    return { mode: 'insert', amount: amountData.amount };
+}
+
+async function _uploadPdfToNextcloudEdge(fileBlob, fileName, metadata) {
+    const PRIVATE_DOCS_BUCKET = 'mandate-docs-private';
+    if (!window.supabase) {
+        throw new Error('Configuration Supabase indisponible');
+    }
+    const { data: sessionData } = await window.supabase.auth.getSession();
+    const accessToken = sessionData?.session?.access_token;
+    const userId = sessionData?.session?.user?.id || null;
+    if (!accessToken) throw new Error('Session utilisateur invalide');
+
+    const sanitizePart = (value, fallback = 'inconnu') => {
+        const txt = `${value || ''}`.trim();
+        if (!txt) return fallback;
+        return txt
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[<>:"/\\|?*\x00-\x1F]/g, '-')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 120) || fallback;
+    };
+
+    const folderPath = [
+        'agtelecom',
+        sanitizePart(metadata?.activity, 'sans-activite'),
+        sanitizePart(metadata?.canton, 'sans-canton'),
+        sanitizePart(metadata?.city, 'sans-ville'),
+        sanitizePart(metadata?.address, 'sans-adresse'),
+        sanitizePart(metadata?.mandate_number, 'sans-mandat'),
+        sanitizePart(metadata?.document_type, 'document')
+    ].join('/');
+
+    const safeFileName = sanitizePart(fileName, 'document.pdf');
+    const objectPath = `${folderPath}/${safeFileName}`.replace(/^\/+|\/+$/g, '');
+
+    const pdfFile = new File([fileBlob], safeFileName, { type: 'application/pdf' });
+    const { error: uploadError } = await window.supabase.storage
+        .from(PRIVATE_DOCS_BUCKET)
+        .upload(objectPath, pdfFile, {
+            contentType: 'application/pdf',
+            upsert: true
+        });
+    if (uploadError) {
+        throw new Error(`Upload Storage échoué: ${uploadError.message}`);
+    }
+
+    const mergedMetadata = {
+        ...(metadata || {}),
+        storage_bucket: PRIVATE_DOCS_BUCKET,
+        storage_object_path: objectPath
+    };
+
+    const { data: inserted, error: insertErr } = await window.supabase
+        .from('mandate_documents')
+        .upsert({
+            appointment_id: metadata?.appointment_id || null,
+            mandate_number: metadata?.mandate_number || null,
+            document_type: metadata?.document_type || 'document',
+            storage_path: objectPath,
+            display_name: safeFileName,
+            mime_type: 'application/pdf',
+            uploaded_by: userId,
+            metadata: mergedMetadata
+        }, { onConflict: 'storage_path' })
+        .select('id, storage_path, display_name, mandate_number, document_type')
+        .single();
+
+    if (insertErr) {
+        throw new Error(`Enregistrement métadonnées échoué: ${insertErr.message}`);
+    }
+    return { ok: true, storage_path: objectPath, document: inserted };
+}
+
+async function uploadValidationPdfsToNextcloud() {
+    const uploads = [];
+
+    const interventionPayload = await _buildInterventionPdfDoc();
+    uploads.push(
+        _uploadPdfToNextcloudEdge(
+            interventionPayload.doc.output('blob'),
+            interventionPayload.filename,
+            interventionPayload.metadata
+        )
+    );
+
+    const optionsPayload = await _buildOptionsPdfDoc();
+    if ((optionsPayload.optionPhotosCount || 0) > 0) {
+        uploads.push(
+            _uploadPdfToNextcloudEdge(
+                optionsPayload.doc.output('blob'),
+                optionsPayload.filename,
+                optionsPayload.metadata
+            )
+        );
+    }
+
+    return Promise.allSettled(uploads);
+}
+
 async function validateIntervention() {
     if (!canEdit || !currentInterventionId) return;
     
@@ -1082,6 +2411,24 @@ async function validateIntervention() {
             .eq('id', currentInterventionId);
         
         if (error) throw error;
+
+        let productionResult = null;
+        try {
+            productionResult = await upsertProductionForValidatedIntervention();
+        } catch (productionError) {
+            console.error('Erreur production auto:', productionError);
+            alert('Installation validée, mais ajout automatique en production échoué.');
+        }
+
+        try {
+            const uploadResults = await uploadValidationPdfsToNextcloud();
+            const failed = uploadResults.filter((r) => r.status === 'rejected').length;
+            if (failed > 0) {
+                console.warn('Upload Storage incomplet:', uploadResults);
+            }
+        } catch (uploadError) {
+            console.error('Erreur upload Storage:', uploadError);
+        }
         
         // Mettre à jour le badge de statut immédiatement
         const statusBadge = document.getElementById('status-badge');
@@ -1095,7 +2442,7 @@ async function validateIntervention() {
         notification.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2 animate-fade-in';
         notification.innerHTML = `
             <span class="material-symbols-outlined">check_circle</span>
-            <span class="font-semibold">Installation validée avec succès !</span>
+            <span class="font-semibold">Installation validée${productionResult ? ' + production mise à jour' : ''} !</span>
         `;
         document.body.appendChild(notification);
         
@@ -1103,7 +2450,6 @@ async function validateIntervention() {
             notification.classList.add('animate-fade-out');
             setTimeout(() => {
                 notification.remove();
-                goBack();
             }, 300);
         }, 2000);
     } catch (error) {
@@ -1142,6 +2488,155 @@ async function rejectIntervention() {
     } catch (error) {
         console.error('Erreur refus:', error);
         alert('Erreur lors du refus. Veuillez réessayer.');
+    }
+}
+
+function openManualUploadPicker() {
+    if (!canEdit || !currentInterventionId) return;
+    const input = document.getElementById('manualUploadInput');
+    if (!input) return;
+    input.value = '';
+    input.click();
+}
+
+function _sanitizeUploadName(name) {
+    return `${name || 'fichier'}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, '-')
+        .replace(/\s+/g, '_')
+        .slice(0, 140);
+}
+
+async function handleManualFilesSelected(event) {
+    if (!canEdit || !currentInterventionId) return;
+    const files = Array.from(event?.target?.files || []);
+    if (!files.length) return;
+    if (isManualUploadInProgress) return;
+
+    const allowed = files.filter((f) => f.type.startsWith('image/') || f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+    if (!allowed.length) {
+        alert('Veuillez sélectionner des images ou des PDF uniquement.');
+        return;
+    }
+
+    isManualUploadInProgress = true;
+    const input = document.getElementById('manualUploadInput');
+    const bucket = 'private-uploads';
+    let okCount = 0;
+
+    try {
+        for (const file of allowed) {
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+            const ext = (file.name.split('.').pop() || (isPdf ? 'pdf' : 'jpg')).toLowerCase();
+            const safeName = _sanitizeUploadName(file.name.replace(/\.[^.]+$/, '')) || `fichier_${Date.now()}`;
+            const fileName = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}.${ext}`;
+            const objectPath = `interventions/${currentInterventionId}/manual/${fileName}`;
+
+            const { error: uploadErr } = await window.supabase.storage
+                .from(bucket)
+                .upload(objectPath, file, { upsert: false, contentType: file.type || (isPdf ? 'application/pdf' : 'image/jpeg') });
+            if (uploadErr) throw uploadErr;
+
+            const { error: insertErr } = await window.supabase
+                .from('intervention_photos')
+                .insert({
+                    intervention_detail_id: currentInterventionId,
+                    photo_type: isPdf ? 'manual-pdf' : 'manual-photo',
+                    photo_label: file.name,
+                    file_name: fileName,
+                    storage_path: objectPath,
+                    file_size: file.size,
+                    mime_type: file.type || (isPdf ? 'application/pdf' : 'image/jpeg'),
+                    uploaded_at: new Date().toISOString(),
+                    metadata: {
+                        source: 'chefdetails-manual-upload',
+                        uploader_role: currentUserRole || null
+                    }
+                });
+            if (insertErr) {
+                console.error('Erreur insert intervention_photos:', insertErr);
+                throw insertErr;
+            }
+            okCount += 1;
+        }
+
+        if (input) input.value = '';
+        if (okCount > 0) {
+            alert(`${okCount} fichier(s) ajouté(s) avec succès.`);
+            await loadInterventionDetails();
+        }
+    } catch (error) {
+        console.error('Erreur upload manuel:', error);
+        alert('Erreur lors de l’ajout des fichiers. Veuillez réessayer.');
+    } finally {
+        isManualUploadInProgress = false;
+    }
+}
+
+function mediaDeleteButtonHtml(photo) {
+    if (!canEdit || !photo?.id) return '';
+    const titleLabel = (photo.photo_label || (photo.isPdf ? 'PDF' : 'Photo')).replace(/"/g, '&quot;');
+    return `
+        <button type="button"
+            class="absolute top-1 right-1 z-20 w-7 h-7 rounded-full bg-black/65 text-white border border-white/30 flex items-center justify-center hover:bg-red-600 transition-colors"
+            title="Supprimer ${titleLabel}"
+            onclick="event.stopPropagation(); deleteInterventionMedia('${photo.id}')">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+    `;
+}
+
+function resolveStorageDeleteCandidates(storagePath) {
+    const path = `${storagePath || ''}`.trim();
+    if (!path) return [];
+    const out = [];
+    if (path.startsWith('intervention-photos/')) {
+        out.push({ bucket: 'intervention-photos', objectPath: path });
+        out.push({ bucket: 'intervention-photos-private', objectPath: path.replace(/^intervention-photos\//, '') });
+    } else if (path.startsWith('interventions/')) {
+        out.push({ bucket: 'private-uploads', objectPath: path });
+    } else {
+        out.push({ bucket: 'intervention-photos-private', objectPath: path });
+        out.push({ bucket: 'private-uploads', objectPath: path });
+    }
+    return out;
+}
+
+async function deleteInterventionMedia(photoId) {
+    if (!canEdit || !photoId || !currentInterventionId) return;
+    try {
+        const { data: mediaRow, error: loadErr } = await window.supabase
+            .from('intervention_photos')
+            .select('id, photo_label, storage_path')
+            .eq('id', photoId)
+            .eq('intervention_detail_id', currentInterventionId)
+            .single();
+        if (loadErr || !mediaRow) throw loadErr || new Error('Média introuvable');
+
+        const ok = window.confirm(`Supprimer "${mediaRow.photo_label || 'ce média'}" ?`);
+        if (!ok) return;
+
+        const candidates = resolveStorageDeleteCandidates(mediaRow.storage_path);
+        for (const c of candidates) {
+            try {
+                await window.supabase.storage.from(c.bucket).remove([c.objectPath]);
+            } catch (_) {
+                // Best effort
+            }
+        }
+
+        const { error: delErr } = await window.supabase
+            .from('intervention_photos')
+            .delete()
+            .eq('id', photoId)
+            .eq('intervention_detail_id', currentInterventionId);
+        if (delErr) throw delErr;
+
+        await loadInterventionDetails();
+    } catch (error) {
+        console.error('Erreur suppression média:', error);
+        alert('Impossible de supprimer ce média.');
     }
 }
 </script>
@@ -1183,6 +2678,83 @@ async function rejectIntervention() {
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Production Modal -->
+<div id="productionModal" class="fixed inset-0 z-[70] hidden" role="dialog" aria-modal="true" aria-labelledby="productionModalTitle">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeProductionModal()"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h3 id="productionModalTitle" class="text-base font-bold text-gray-900 dark:text-white">Ajouter a la production</h3>
+                <button type="button" onclick="closeProductionModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <span class="material-symbols-outlined text-gray-500">close</span>
+                </button>
+            </div>
+
+            <form onsubmit="addToProductionFromModal(event)" class="p-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1">Date</label>
+                        <input id="productionDate" type="date" required class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1">Canton</label>
+                        <select id="productionCanton" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm">
+                            <option value="">Selectionner</option>
+                            <option value="FR">FR</option>
+                            <option value="GE">GE</option>
+                            <option value="JU">JU</option>
+                            <option value="NE">NE</option>
+                            <option value="VD">VD</option>
+                            <option value="VS">VS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1">Activite</label>
+                        <select id="productionActivity" required class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm">
+                            <option value="">Chargement des activités...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1">Montant CHF</label>
+                        <input id="productionAmount" type="number" step="0.01" min="0" required class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm" />
+                    </div>
+                </div>
+
+                <div class="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Options additionnelles détectées</label>
+                        <span id="productionOptionsTotal" class="text-xs font-bold text-primary">+0.00 CHF</span>
+                    </div>
+                    <div id="productionOptionsList" class="space-y-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Aucune option détectée.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="mb-1 flex items-center justify-between gap-2">
+                        <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Notes</label>
+                        <button type="button" onclick="fillValidatorNameInNotes()" class="text-xs font-semibold text-primary hover:underline">Mettre mon nom</button>
+                    </div>
+                    <textarea id="productionNotes" rows="3" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-sm"></textarea>
+                </div>
+
+                <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                    <input id="productionOnHold" type="checkbox" class="rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary" />
+                    Intervention on hold
+                </label>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeProductionModal()" class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800">Annuler</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-600">Ajouter</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

@@ -1,5 +1,5 @@
 // Service Worker - Cache 74h
-const CACHE_NAME = 'agtelecom-web-v2'; // v2: Fix POST requests et API externes
+const CACHE_NAME = 'agtelecom-web-v5';
 const CACHE_TTL_MS = 74 * 60 * 60 * 1000; // 74h
 
 const ASSETS_TO_CACHE = [
@@ -13,11 +13,11 @@ const ASSETS_TO_CACHE = [
     './parametres.html',
     './mandats.html',
     './gantt-mensuel.html',
-    './admin-create-user.html',
-    './test-supabase.html',
+    './vue-generale.html',
     './js/config.js',
     './js/api.js',
-    './js/role-access-control.js'
+    './js/role-access-control.js',
+    './js/webhook-config.js'
 ];
 
 const getMetaUrl = (requestUrl) => {
@@ -48,7 +48,15 @@ const putWithMeta = async (cache, request, response) => {
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+        caches.open(CACHE_NAME).then((cache) =>
+            Promise.allSettled(
+                ASSETS_TO_CACHE.map((url) =>
+                    fetch(url).then((res) => {
+                        if (res.ok) return cache.put(url, res);
+                    }).catch(() => {})
+                )
+            )
+        )
     );
     self.skipWaiting();
 });
