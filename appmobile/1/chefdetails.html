@@ -161,7 +161,7 @@
 <p class="text-sm font-bold text-text-main-light dark:text-text-main-dark" id="mandate-number">-</p>
 </div>
 <div class="bg-surface-light dark:bg-surface-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
-<p class="text-xs text-text-sub-light dark:text-text-sub-dark mb-1">Référence Prise (PTO)</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark mb-1">Référence Prise (OTO)</p>
 <p class="text-sm font-bold text-text-main-light dark:text-text-main-dark" id="ref-pto">-</p>
 </div>
 </div>
@@ -1978,7 +1978,7 @@ function getProductionActivityByKey(key) {
 
 function computeDetectedProductionOptions() {
     const activityKey = document.getElementById('productionActivity')?.value || '';
-    if (!_isFtthPricingActivity(activityKey)) {
+    if (!activityKey) {
         detectedProductionOptions = [];
         return;
     }
@@ -2058,6 +2058,24 @@ function renderProductionActivitySelect(preferredLabel = '') {
     };
 }
 
+let manualOptionsOverride = null; // null = calculé auto ; number = montant saisi manuellement
+
+function promptManualOptionsAmount() {
+    const current = manualOptionsOverride !== null
+        ? manualOptionsOverride
+        : detectedProductionOptions.filter((o) => o.selected).reduce((s, o) => s + Number(o.unitPrice || 0) * Number(o.qty || 0), 0);
+    const raw = prompt('Montant des options additionnelles (CHF) :\n(Laisser vide pour revenir au calcul automatique)', current.toFixed(2));
+    if (raw === null) return; // annulé
+    if (raw.trim() === '') {
+        manualOptionsOverride = null;
+    } else {
+        const parsed = parseFloat(raw.replace(',', '.'));
+        if (isNaN(parsed) || parsed < 0) { alert('Montant invalide.'); return; }
+        manualOptionsOverride = parsed;
+    }
+    recalculateProductionAmount();
+}
+
 function recalculateProductionAmount() {
     const activityKey = document.getElementById('productionActivity')?.value || '';
     const amountInput = document.getElementById('productionAmount');
@@ -2065,10 +2083,13 @@ function recalculateProductionAmount() {
     if (!amountInput || !totalEl) return;
 
     const activityPrice = Number(getProductionActivityByKey(activityKey)?.base_price || 0);
-    const optionsTotal = detectedProductionOptions
+    const optionsAuto = detectedProductionOptions
         .filter((o) => o.selected)
         .reduce((sum, o) => sum + (Number(o.unitPrice || 0) * Number(o.qty || 0)), 0);
-    totalEl.textContent = `+${optionsTotal.toFixed(2)} CHF`;
+    const optionsTotal = manualOptionsOverride !== null ? manualOptionsOverride : optionsAuto;
+    const isManual = manualOptionsOverride !== null;
+    totalEl.textContent = `${isManual ? '✎ ' : ''}+${optionsTotal.toFixed(2)} CHF`;
+    totalEl.title = isManual ? 'Montant saisi manuellement — cliquer pour modifier' : 'Calculé automatiquement — cliquer pour saisir manuellement';
     amountInput.value = (activityPrice + optionsTotal).toFixed(2);
 }
 
@@ -2099,6 +2120,7 @@ async function openProductionModal() {
     const cantonInput = document.getElementById('productionCanton');
 
     await loadProductionPricingConfig();
+    manualOptionsOverride = null;
     renderProductionActivitySelect(intervention.activity || '');
     computeDetectedProductionOptions();
     renderDetectedProductionOptions();
@@ -2217,9 +2239,10 @@ function resolveProductionActivityKey(preferredValue = '') {
 
 function computeProductionAmountForActivity(activityKey) {
     const basePrice = Number(getProductionActivityByKey(activityKey)?.base_price || 0);
-    const optionsTotal = detectedProductionOptions
+    const optionsAuto = detectedProductionOptions
         .filter((o) => o.selected)
         .reduce((sum, o) => sum + (Number(o.unitPrice || 0) * Number(o.qty || 0)), 0);
+    const optionsTotal = manualOptionsOverride !== null ? manualOptionsOverride : optionsAuto;
     return {
         amount: Number((basePrice + optionsTotal).toFixed(2)),
         optionsTotal: Number(optionsTotal.toFixed(2))
@@ -2730,7 +2753,10 @@ async function deleteInterventionMedia(photoId) {
                 <div class="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Options additionnelles détectées</label>
-                        <span id="productionOptionsTotal" class="text-xs font-bold text-primary">+0.00 CHF</span>
+                        <button type="button" id="productionOptionsTotal"
+                            title="Cliquer pour saisir un montant manuel"
+                            onclick="promptManualOptionsAmount()"
+                            class="text-xs font-bold text-primary hover:bg-primary/10 active:bg-primary/20 rounded px-1.5 py-0.5 transition-colors cursor-pointer">+0.00 CHF</button>
                     </div>
                     <div id="productionOptionsList" class="space-y-2">
                         <p class="text-xs text-gray-500 dark:text-gray-400">Aucune option détectée.</p>
