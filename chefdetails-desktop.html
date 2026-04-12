@@ -67,7 +67,7 @@
       frame.addEventListener('load', function onLoad() {
         enhanceEmbeddedDetails(frame);
       });
-      frame.src = `appmobile/1/chefdetails.html?id=${encodeURIComponent(id)}&desktop=1&v=3`;
+      frame.src = `appmobile/1/chefdetails.html?id=${encodeURIComponent(id)}&desktop=1&t=${Date.now()}`;
     }
 
     document.addEventListener('DOMContentLoaded', init);
