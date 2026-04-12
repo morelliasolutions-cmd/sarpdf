@@ -5,6 +5,9 @@
 <meta content="width=1920, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes" name="viewport"/>
 <meta name="theme-color" content="#ea2a33"/>
 <link rel="manifest" href="./manifest.json"/>
+<link rel="icon" type="image/jpeg" href="./appmobile/logo.jpeg?v=20260319d"/>
+<link rel="shortcut icon" type="image/jpeg" href="./appmobile/logo.jpeg?v=20260319d"/>
+<link rel="apple-touch-icon" href="./appmobile/logo.jpeg?v=20260319d"/>
 <title>Dashboard de planification des techniciens</title>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
@@ -18,9 +21,9 @@
 <!-- Supabase JS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.min.js" defer></script>
 <!-- Config & API -->
-<script src="js/config.js?v=7" defer></script>
-<script src="js/api.js?v=7" defer></script>
-<script src="js/role-access-control.js?v=1"></script>
+<script src="js/config.js?v=8" defer></script>
+<script src="js/api.js?v=8" defer></script>
+<script src="js/role-access-control.js?v=2"></script>
 <!-- Tailwind Config -->
 <script id="tailwind-config">
         tailwind.config = {
@@ -169,6 +172,27 @@
         .mandate-option:active {
             background-color: #e5e7eb;
         }
+        @keyframes bellShake {
+            0% { transform: rotate(0); }
+            15% { transform: rotate(14deg); }
+            30% { transform: rotate(-14deg); }
+            45% { transform: rotate(10deg); }
+            60% { transform: rotate(-10deg); }
+            75% { transform: rotate(4deg); }
+            90% { transform: rotate(-2deg); }
+            100% { transform: rotate(0); }
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        #notificationBtn.has-notif .material-symbols-outlined {
+            animation: bellShake 0.8s ease-in-out infinite;
+            color: #dc2626;
+        }
+        #notificationBtn.has-notif #notificationBadge {
+            animation: badgePulse 1.2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="bg-background-light text-text-dark h-screen flex" style="min-width: 1800px;">
@@ -217,6 +241,18 @@
                         <span class="material-symbols-outlined text-2xl">inventory</span>
                         <span class="text-sm font-medium">Inventaire</span>
                     </a>
+                    <a id="nav-chef-interventions" class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors hover:bg-background-light text-text-muted hover:text-text-dark" href="chefintervention-desktop.html">
+                        <span class="material-symbols-outlined text-2xl">engineering</span>
+                        <span class="text-sm font-medium">Interventions</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors hover:bg-background-light text-text-muted hover:text-text-dark" href="resume-tech-semestriel.html" onclick="window.open('resume-tech-semestriel.html','meetingWindow','noopener,noreferrer,width=1500,height=950'); return false;">
+                        <span class="material-symbols-outlined text-2xl">groups</span>
+                        <span class="text-sm font-medium">Meeting</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors hover:bg-background-light text-text-muted hover:text-text-dark" href="mindmap.html" onclick="window.open('mindmap.html','dossierWindow','noopener,noreferrer,width=1500,height=950'); return false;">
+                        <span class="material-symbols-outlined text-2xl">account_tree</span>
+                        <span class="text-sm font-medium">Dossier</span>
+                    </a>
                     <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors hover:bg-background-light text-text-muted hover:text-text-dark" href="parametres.html">
                         <span class="material-symbols-outlined text-2xl">settings</span>
                         <span class="text-sm font-medium">Paramètres</span>
@@ -244,33 +280,6 @@
                             <span id="currentDateDisplay">Chargement...</span>
                         </div>
                     </div>
-                    <!-- Boutons d'activité -->
-                    <div class="hidden lg:flex items-center gap-3">
-                        <button onclick="openActivityLock('swisscom')" class="group relative w-28 px-3 py-2 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 text-sm font-bold rounded-lg transition-colors shadow-sm flex items-center justify-between">
-                            <span>Swisscom</span>
-                            <button onclick="event.stopPropagation(); sendActivityMail('swisscom')" class="transition-opacity" title="Envoyer le rapport par email">
-                                <span class="material-symbols-outlined text-[16px] text-gray-600">mail</span>
-                            </button>
-                        </button>
-                        <button onclick="openActivityLock('ftth_fr')" class="group relative w-28 px-3 py-2 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 text-sm font-bold rounded-lg transition-colors shadow-sm flex items-center justify-between">
-                            <span>FTTH FR</span>
-                            <button onclick="event.stopPropagation(); sendActivityMail('ftth_fr')" class="transition-opacity" title="Envoyer le rapport par email">
-                                <span class="material-symbols-outlined text-[16px] text-gray-600">mail</span>
-                            </button>
-                        </button>
-                        <button onclick="openActivityLock('sig')" class="group relative w-28 px-3 py-2 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 text-sm font-bold rounded-lg transition-colors shadow-sm flex items-center justify-between">
-                            <span>SIG</span>
-                            <button onclick="event.stopPropagation(); sendActivityMail('sig')" class="transition-opacity" title="Envoyer le rapport par email">
-                                <span class="material-symbols-outlined text-[16px] text-gray-600">mail</span>
-                            </button>
-                        </button>
-                        <button onclick="openActivityLock('rea')" class="group relative w-28 px-3 py-2 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 text-sm font-bold rounded-lg transition-colors shadow-sm flex items-center justify-between">
-                            <span>REA</span>
-                            <button onclick="event.stopPropagation(); sendActivityMail('rea')" class="transition-opacity" title="Envoyer le rapport par email">
-                                <span class="material-symbols-outlined text-[16px] text-gray-600">mail</span>
-                            </button>
-                        </button>
-                    </div>
                     <div class="flex items-center gap-4">
                         <!-- Navigation de date -->
                         <div class="hidden lg:flex items-center gap-2 bg-gray-100 rounded-lg p-1">
@@ -286,17 +295,35 @@
                             <input type="date" id="datePicker" class="ml-2 px-2 py-1 border border-gray-300 rounded bg-white text-sm focus:ring-2 focus:ring-primary focus:border-primary">
                         </div>
                         <div class="h-8 w-[1px] bg-gray-200 mx-1"></div>
-                        <button onclick="window.open('gantt-mensuel.html', '_blank')" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors" title="Vue Gantt mensuelle">
+                        <button onclick="window.open('gantt-mensuel.html', '_blank', 'width=1400,height=900')" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors" title="Vue Gantt mensuelle">
                             <span class="material-symbols-outlined">view_timeline</span>
                         </button>
                         <button onclick="openMapModal()" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors" title="Voir la carte des rendez-vous">
                             <span class="material-symbols-outlined">map</span>
                         </button>
                         <div class="h-8 w-[1px] bg-gray-200 mx-1"></div>
-                        <button onclick="toggleNotifications()" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors relative" id="notificationBtn">
-                            <span class="material-symbols-outlined">notifications</span>
-                            <span id="notificationBadge" class="hidden absolute top-2 right-2 size-5 bg-primary rounded-full border-2 border-white text-white text-xs font-bold flex items-center justify-center">0</span>
-                        </button>
+                        <div class="relative" id="notifContainer">
+                            <button onclick="toggleNotifications()" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors relative" id="notificationBtn">
+                                <span class="material-symbols-outlined">notifications</span>
+                                <span id="notificationBadge" class="hidden absolute top-2 right-2 size-5 bg-primary rounded-full border-2 border-white text-white text-xs font-bold flex items-center justify-center">0</span>
+                            </button>
+                            <!-- Dropdown notifications -->
+                            <div id="notifDropdown" class="hidden absolute right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 flex flex-col" style="max-height: 420px;">
+                                <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-lg">notifications</span>
+                                        <span class="text-sm font-bold text-gray-900">Demandes de RDV</span>
+                                    </div>
+                                    <span class="text-xs text-gray-400" id="rdvCount">0</span>
+                                </div>
+                                <div class="flex-1 overflow-y-auto" id="rdvList">
+                                </div>
+                                <div id="emptyRdv" class="hidden text-center py-8 px-4">
+                                    <span class="material-symbols-outlined text-gray-300 text-3xl">inbox</span>
+                                    <p class="text-gray-400 text-xs mt-2">Aucune demande</p>
+                                </div>
+                            </div>
+                        </div>
                         <div class="h-8 w-[1px] bg-gray-200 mx-1"></div>
                         <div class="flex items-center gap-3">
                             <div class="text-right hidden sm:block">
@@ -359,37 +386,6 @@
             </div>
         </div>
 
-        <!-- Modal Notifications RDV -->
-        <div id="notificationsModal" class="modal">
-            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
-                <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-primary/10 p-2 rounded-lg">
-                            <span class="material-symbols-outlined text-primary">notifications</span>
-                        </div>
-                        <div>
-                            <h2 class="text-xl font-bold text-gray-900">Demandes de RDV</h2>
-                            <p class="text-sm text-gray-500" id="rdvCount">0 nouvelle(s) demande(s)</p>
-                        </div>
-                    </div>
-                    <button onclick="toggleNotifications()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                        <span class="material-symbols-outlined text-gray-500">close</span>
-                    </button>
-                </div>
-                <div class="flex-1 overflow-y-auto p-6">
-                    <div id="rdvList" class="space-y-4">
-                        <!-- Liste des RDV générée dynamiquement -->
-                    </div>
-                    <div id="emptyRdv" class="hidden text-center py-12">
-                        <div class="inline-flex items-center justify-center size-16 bg-gray-100 rounded-full mb-4">
-                            <span class="material-symbols-outlined text-gray-400 text-3xl">inbox</span>
-                        </div>
-                        <p class="text-gray-500 font-medium">Aucune demande de RDV</p>
-                        <p class="text-gray-400 text-sm mt-1">Les nouvelles demandes apparaîtront ici</p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- Content -->
         <div class="flex-1 p-4 sm:p-6 lg:p-8">
@@ -618,16 +614,18 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Activité</label>
                     <select id="activity" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option value="">Sélectionner...</option>
-                        <option value="swisscom">Swisscom</option>
+                        <option value="">Sélectionner un mandat...</option>
+                        <option value="fio_multinet">FIO Multinet</option>
+                        <option value="fio_circet">FIO Circet</option>
                         <option value="swiss4net">Swiss4net</option>
                         <option value="col_montante">Col. Montante</option>
                         <option value="rollout">Rollout</option>
                         <option value="manchon">Manchon</option>
+                        <option value="infos">Infos (RDV libre)</option>
                     </select>
                 </div>
                 
-                <div class="relative">
+                <div id="mandateFieldBlock" class="relative">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Numéro de mandat</label>
                     <div class="relative">
                         <input type="text" 
@@ -639,7 +637,7 @@
                                onfocus="showMandateDropdown()"
                                onclick="showMandateDropdown()">
                         <span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">search</span>
-                        <input type="hidden" id="mandateNumber" required>
+                        <input type="hidden" id="mandateNumber">
                         <div id="mandateDropdown" class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-y-auto" style="top: 100%;">
                             <div id="mandateOptions" class="py-1">
                                 <!-- Options chargées dynamiquement -->
@@ -649,7 +647,7 @@
                 </div>
             </div>
             
-            <div class="grid grid-cols-3 gap-4">
+            <div id="clientFieldsBlock" class="grid grid-cols-3 gap-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Nom du client</label>
                     <input type="text" id="clientName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -666,13 +664,13 @@
                 </div>
             </div>
             
-            <div>
+            <div id="addressFieldBlock">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
                 <input type="text" id="address" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             </div>
 
             
-            <div class="grid grid-cols-3 gap-3">
+            <div id="cityFieldsBlock" class="grid grid-cols-3 gap-3">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">NPA</label>
                     <input type="text" id="npa" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -683,7 +681,7 @@
                 </div>
             </div>
             
-            <div class="grid grid-cols-3 gap-3">
+            <div id="timeFieldsBlock" class="grid grid-cols-3 gap-3">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Heure début</label>
                     <input type="time" id="startTime" required min="07:00" max="19:00" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -709,7 +707,7 @@
             </div>
             
             <!-- Informations techniques -->
-            <div class="border-t border-gray-200 pt-4 mt-4">
+            <div id="technicalFieldsBlock" class="border-t border-gray-200 pt-4 mt-4">
                 <h3 class="text-sm font-semibold text-gray-700 mb-3">Informations techniques</h3>
                 
                 <div class="grid grid-cols-2 gap-4 mb-4">
@@ -799,7 +797,7 @@
         if (isChecking) return;
         isChecking = true;
         
-        console.log('Planning - Vérification authentification...');
+        logger.log('Planning - Vérification authentification...');
         
         let attempts = 0;
         while (!window.VeloxAPI && attempts < 10) {
@@ -817,12 +815,12 @@
             const session = await window.VeloxAPI.getSession();
             
             if (!session || !session.user) {
-                console.log('❌ Pas de session, redirection vers login');
+                logger.log('❌ Pas de session, redirection vers login');
                 window.location.replace('index.html');
                 return;
             }
             
-            console.log('✅ Session valide, chargement de la page...');
+            logger.log('✅ Session valide, chargement de la page...');
             currentUser = session.user;
             
             // Initialiser la page
@@ -844,11 +842,15 @@
 
     // Couleurs et noms des activités
     const activityConfig = {
-        swisscom: { color: 'border-blue-500', borderLeft: 'border-l-blue-500', name: 'Swisscom' },
+        infos: { color: 'border-red-500', borderLeft: 'border-l-red-500', name: 'Infos' },
+        fio_multinet: { color: 'border-blue-500', borderLeft: 'border-l-blue-500', name: 'FIO Multinet' },
+        fio_circet: { color: 'border-cyan-500', borderLeft: 'border-l-cyan-500', name: 'FIO Circet' },
         swiss4net: { color: 'border-orange-500', borderLeft: 'border-l-orange-500', name: 'Swiss4net' },
         col_montante: { color: 'border-purple-500', borderLeft: 'border-l-purple-500', name: 'Col. Montante' },
         rollout: { color: 'border-green-500', borderLeft: 'border-l-green-500', name: 'Rollout' },
         manchon: { color: 'border-indigo-500', borderLeft: 'border-l-indigo-500', name: 'Manchon' },
+        // Legacy alias
+        swisscom: { color: 'border-blue-500', borderLeft: 'border-l-blue-500', name: 'FIO Multinet' },
         // Anciennes valeurs pour compatibilité
         ftth_fr: { color: 'border-purple-500', borderLeft: 'border-l-purple-500', name: 'FTTH FR' },
         sig: { color: 'border-green-500', borderLeft: 'border-l-green-500', name: 'SIG' },
@@ -863,6 +865,13 @@
     function formatDate(date) {
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         return date.toLocaleDateString('fr-FR', options);
+    }
+
+    function toLocalYmd(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
     }
     
     // Mettre à jour l'affichage de la date
@@ -931,12 +940,12 @@
     
     // Charger les techniciens non absents pour une date donnée
     async function loadTechniciansForDate(date) {
-        const dateStr = date.toISOString().split('T')[0];
+        const dateStr = toLocalYmd(date);
         
         // Charger uniquement les techniciens actifs (pas les employés de bureau)
         const { data: employees, error: employeesError } = await supabase
             .from('employees')
-            .select('id, first_name, last_name, type')
+            .select('id, first_name, last_name, type, role')
             .eq('status', 'Actif')
             .eq('type', 'Technicien')
             .order('last_name');
@@ -955,24 +964,22 @@
         // Créer un Set des IDs des employés absents
         const absentEmployeeIds = new Set((absences || []).map(a => a.employee_id));
         
-        // Filtrer les employés pour ne garder que ceux qui ne sont pas absents
-        const availableEmployees = employees.filter(emp => !absentEmployeeIds.has(emp.id));
-        
-        // Transformer en format technicians
-        technicians = availableEmployees.map((emp, index) => ({
+        // Tous les techniciens apparaissent, absents inclus (marqués isAbsent)
+        technicians = employees.map((emp) => ({
             id: emp.id,
             name: `${emp.first_name} ${emp.last_name.charAt(0)}.`,
-            specialty: emp.type === 'atelier' ? 'Atelier' : 'Terrain'
+            specialty: emp.role || (emp.type === 'atelier' ? 'Atelier' : 'Terrain'),
+            isAbsent: absentEmployeeIds.has(emp.id)
         }));
         
-        console.log('✅ Techniciens disponibles:', technicians.length, 'sur', employees.length, 'employés actifs');
+        logger.log('✅ Techniciens chargés:', technicians.length, '(absents:', absentEmployeeIds.size, ')');
     }
     
     // ======== FONCTIONS SUPABASE ========
     
     // Récupérer les rendez-vous d'une date
     async function getInterventionsByDate(date) {
-        const dateStr = date.toISOString().split('T')[0];
+        const dateStr = toLocalYmd(date);
         const { data, error } = await supabase
             .from('appointments')
             .select('*')
@@ -988,6 +995,17 @@
     
     // Sauvegarder un rendez-vous
     async function saveAppointment(appointment) {
+        const isInfo = appointment.activity === 'infos';
+        appointment.mandate_number = String(appointment.mandate_number || '').trim();
+
+        if (!appointment.mandate_number && isInfo) {
+            appointment.mandate_number = `INFO-${Date.now()}`;
+        }
+
+        if (!appointment.mandate_number && !isInfo) {
+            throw new Error('Numéro de mandat requis');
+        }
+
         if (appointment.id) {
             // UPDATE
             const { error } = await supabase
@@ -997,21 +1015,81 @@
             
             if (error) throw error;
         } else {
-            // INSERT
+            if (isInfo) {
+                // Activité "infos": création directe d'un RDV libre, sans logique mandat SQL.
+                appointment.created_by = currentUser.email;
+                const { error } = await supabase
+                    .from('appointments')
+                    .insert(appointment);
+                if (error) throw error;
+                return;
+            }
+
+            // Si le mandat existe déjà, on réassigne le planning via UPDATE.
+            const { data: existing, error: existingErr } = await supabase
+                .from('appointments')
+                .select('id')
+                .eq('mandate_number', appointment.mandate_number)
+                .maybeSingle();
+            if (existingErr) throw existingErr;
+
+            if (existing?.id) {
+                const { error } = await supabase
+                    .from('appointments')
+                    .update(appointment)
+                    .eq('id', existing.id);
+                if (error) throw error;
+                return;
+            }
+
+            // INSERT initial si mandat inconnu
             appointment.created_by = currentUser.email;
             const { error } = await supabase
                 .from('appointments')
                 .insert(appointment);
             
+            if (error && error.code === '23505') {
+                // Sécurité anti-course : un autre client a inséré en même temps.
+                const { data: retryExisting, error: retryErr } = await supabase
+                    .from('appointments')
+                    .select('id')
+                    .eq('mandate_number', appointment.mandate_number)
+                    .maybeSingle();
+                if (retryErr) throw retryErr;
+                if (retryExisting?.id) {
+                    const { error: updErr } = await supabase
+                        .from('appointments')
+                        .update(appointment)
+                        .eq('id', retryExisting.id);
+                    if (updErr) throw updErr;
+                    return;
+                }
+            }
+
             if (error) throw error;
         }
     }
     
-    // Supprimer un rendez-vous
-    async function deleteAppointment(id) {
+    // Retirer un rendez-vous du planning (sans supprimer le mandat en base)
+    async function deleteAppointment(id, activity = null) {
+        if (activity === 'infos') {
+            const { error } = await supabase
+                .from('appointments')
+                .delete()
+                .eq('id', id);
+            if (error) throw error;
+            return;
+        }
+
         const { error } = await supabase
             .from('appointments')
-            .delete()
+            .update({
+                date: null,
+                start_time: null,
+                end_time: null,
+                employee_id: null,
+                updated_at: new Date().toISOString()
+            })
             .eq('id', id);
         
         if (error) throw error;
@@ -1094,6 +1172,19 @@
     // Variables pour les mandats
     let availableMandats = [];
     let allMandats = [];
+    const mandateCacheByTechnician = new Map();
+    const MANDATE_CACHE_TTL_MS = 30000;
+    let pendingMandateRequestToken = 0;
+
+    function setMandateLoadingState(message = 'Chargement des mandats...') {
+        const container = document.getElementById('mandateOptions');
+        if (!container) return;
+        container.innerHTML = `<div class="px-3 py-2 text-sm text-gray-500">${message}</div>`;
+    }
+
+    function clearMandateCache() {
+        mandateCacheByTechnician.clear();
+    }
 
 // Copier le numéro de mandat dans le presse-papiers et afficher une confirmation temporaire
 function copyMandate(mandateNumber, btn) {
@@ -1107,44 +1198,69 @@ function copyMandate(mandateNumber, btn) {
             tip.className = 'ml-2 text-xs text-green-600 font-semibold';
             btn.parentNode.appendChild(tip);
             setTimeout(() => tip.remove(), 1800);
-        } catch (e) { console.log('copied', mandateNumber); }
+        } catch (e) { logger.log('copied', mandateNumber); }
     }).catch(err => {
         console.error('Erreur copie mandat:', err);
         alert('Impossible de copier le numéro');
     });
 }
 
-    // Charger les mandats assignés au technicien avec statut "assigne"
-    async function loadMandatsForTechnician(technicianId) {
+    // Charger les mandats assignés au technicien
+    async function loadMandatsForTechnician(technicianId, { useCache = true, requestToken = null } = {}) {
         try {
-            // Récupérer les IDs des mandats assignés à ce technicien
-            const { data: assignments, error: assignError } = await window.supabase
-                .from('mandat_techniciens')
-                .select('appointment_id')
-                .eq('employee_id', technicianId);
-            
-            if (assignError) throw assignError;
-            
-            if (!assignments || assignments.length === 0) {
+            const techId = String(technicianId || '');
+            if (!techId) {
                 availableMandats = [];
                 allMandats = [];
                 renderMandateOptions();
-                console.log('⚠️ Aucun mandat assigné au technicien', technicianId);
                 return;
             }
-            
-            const appointmentIds = assignments.map(a => a.appointment_id);
-            
-            // Récupérer les appointments assignés sans date (backlog)
+
+            const now = Date.now();
+            if (useCache) {
+                const cached = mandateCacheByTechnician.get(techId);
+                if (cached && now - cached.cachedAt < MANDATE_CACHE_TTL_MS) {
+                    availableMandats = [...cached.items];
+                    allMandats = [...cached.items];
+                    renderMandateOptions();
+                    logger.log('⚡ Mandats depuis cache pour technicien', techId, ':', cached.items.length);
+                    return;
+                }
+            }
+
+            const loadStart = performance.now();
+
+            // Une seule requête SQL (JOIN implicite via relation PostgREST), avec filtres côté DB
             const { data: appointments, error: appointmentError } = await window.supabase
                 .from('appointments')
-                .select('*')
-                .in('id', appointmentIds)
+                .select(`
+                    id,
+                    mandate_number,
+                    client_name,
+                    phone,
+                    email,
+                    address,
+                    npa,
+                    city,
+                    activity,
+                    pto_reference,
+                    cable_alim,
+                    fibre_1,
+                    fibre_2,
+                    fibre_3,
+                    fibre_4,
+                    mandat_techniciens!inner(employee_id)
+                `)
+                .eq('mandat_techniciens.employee_id', techId)
                 .is('date', null)
                 .order('activity', { ascending: true, nullsFirst: false })
                 .order('mandate_number', { ascending: true });
             
             if (appointmentError) throw appointmentError;
+
+            if (requestToken !== null && requestToken !== pendingMandateRequestToken) {
+                return;
+            }
             
             // Mapper vers format mandats pour compatibilité avec l'affichage
             const mappedMandats = (appointments || []).map(apt => ({
@@ -1183,10 +1299,18 @@ function copyMandate(mandateNumber, btn) {
             
             availableMandats = sortedMandats;
             allMandats = sortedMandats;
+            mandateCacheByTechnician.set(techId, {
+                cachedAt: now,
+                items: [...sortedMandats]
+            });
             renderMandateOptions();
             
-            console.log('✅ Mandats assignés chargés pour technicien', technicianId, ':', availableMandats.length);
+            const loadMs = Math.round(performance.now() - loadStart);
+            logger.log('✅ Mandats chargés pour technicien', techId, ':', availableMandats.length, `(${loadMs} ms)`);
         } catch (error) {
+            if (requestToken !== null && requestToken !== pendingMandateRequestToken) {
+                return;
+            }
             console.error('Erreur chargement mandats:', error);
             availableMandats = [];
             allMandats = [];
@@ -1215,16 +1339,25 @@ function copyMandate(mandateNumber, btn) {
         const selectedActivity = document.getElementById('activity').value;
         
         let filtered = allMandats;
+
+        if (selectedActivity === 'infos') {
+            availableMandats = [];
+            renderMandateOptions();
+            hideMandateDropdown();
+            return;
+        }
         
         // Filtrer par activité si une activité est sélectionnée
         if (selectedActivity) {
             // Mapper l'activité vers le type_intervention
             const activityToTypeMap = {
-                'swisscom': 'swisscom',
+                'fio_multinet': 'fio_multinet',
+                'fio_circet': 'fio_circet',
                 'ftth_fr': 'ftth_fr',
-                'sig': 'sig',
-                'rea': 'rea',
-                'smartmetering': 'smartmetering'
+                'swiss4net': 'swiss4net',
+                'col_montante': 'col_montante',
+                'rollout': 'rollout',
+                'manchon': 'manchon'
             };
             
             const targetType = activityToTypeMap[selectedActivity];
@@ -1264,9 +1397,62 @@ function copyMandate(mandateNumber, btn) {
             
             // Ajouter le nouvel écouteur
             newSelect.addEventListener('change', () => {
+                toggleInfosModeUI();
                 filterMandateOptions();
             });
         }
+    }
+
+    function toggleInfosModeUI() {
+        const isInfos = document.getElementById('activity')?.value === 'infos';
+        const blocksToToggle = [
+            'mandateFieldBlock',
+            'clientFieldsBlock',
+            'addressFieldBlock',
+            'cityFieldsBlock',
+            'timeFieldsBlock',
+            'technicalFieldsBlock'
+        ];
+
+        blocksToToggle.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.toggle('hidden', isInfos);
+        });
+
+        const fields = [
+            'mandateNumberSearch',
+            'mandateNumber',
+            'clientName',
+            'phone',
+            'email',
+            'address',
+            'npa',
+            'city',
+            'startTime',
+            'endTime',
+            'isUrgent',
+            'ptoReference',
+            'cableAlim',
+            'fibre1',
+            'fibre2',
+            'fibre3',
+            'fibre4'
+        ];
+
+        fields.forEach((fieldId) => {
+            const field = document.getElementById(fieldId);
+            if (!field) return;
+            if ('required' in field) {
+                field.required = !isInfos && ['clientName', 'address', 'npa', 'city', 'startTime', 'endTime'].includes(fieldId);
+            }
+            if (isInfos) {
+                if (fieldId === 'startTime') field.value = field.value || '07:00';
+                else if (fieldId === 'endTime') field.value = field.value || '08:00';
+                else if (fieldId === 'isUrgent') field.checked = false;
+                else if (fieldId !== 'mandateNumber' && fieldId !== 'mandateNumberSearch') field.value = '';
+            }
+        });
     }
 
     // Rendre les options de mandats avec affichage du type
@@ -1275,6 +1461,10 @@ function copyMandate(mandateNumber, btn) {
         
         if (availableMandats.length === 0) {
             const selectedActivity = document.getElementById('activity').value;
+            if (selectedActivity === 'infos') {
+                container.innerHTML = `<div class="px-3 py-2 text-sm text-gray-500">Mode Infos: saisie libre (pas de mandat SQL lié).</div>`;
+                return;
+            }
             let message = 'Aucun mandat assigné à ce technicien';
             if (selectedActivity) {
                 message += ' pour cette activité';
@@ -1285,7 +1475,14 @@ function copyMandate(mandateNumber, btn) {
         
         // Labels pour les types d'intervention
         const typeLabels = {
-            'swisscom': 'Swisscom',
+            'fio_multinet': 'FIO Multinet',
+            'fio_circet': 'FIO Circet',
+            'swisscom': 'FIO Multinet',
+            'swiss4net': 'Swiss4net',
+            'col_montante': 'Col. Montante',
+            'rollout': 'Rollout',
+            'manchon': 'Manchon',
+            'infos': 'Infos',
             'ftth_fr': 'FTTH FR',
             'sig': 'SIG',
             'rea': 'REA',
@@ -1374,8 +1571,8 @@ function copyMandate(mandateNumber, btn) {
             document.getElementById('mandateNumberSearch').value = mandateNumber;
             document.getElementById('mandateNumber').value = mandateNumber;
             
-            // ✅ IMPORTANT : Stocker l'ID de l'appointment existant pour faire un UPDATE au lieu d'un INSERT
-            document.getElementById('interventionId').value = appointment.id;
+            // Le mandat existe déjà dans appointments: on prépare une mise à jour de cette ligne.
+            document.getElementById('interventionId').value = mandat.id;
             
             // Pré-remplir TOUTES les infos personnelles du client
             // Combiner nom et prénom dans le champ clientName
@@ -1406,18 +1603,21 @@ function copyMandate(mandateNumber, btn) {
             document.getElementById('fibre2').value = mandat.fibre_2 || '';
             document.getElementById('fibre3').value = mandat.fibre_3 || '';
             document.getElementById('fibre4').value = mandat.fibre_4 || '';
-            console.log('✅ Infos techniques chargées:', mandat);
+            logger.log('✅ Infos techniques chargées:', mandat);
             
             // Si l'activité n'est pas encore sélectionnée, la pré-remplir aussi
             const activitySelect = document.getElementById('activity');
             if (!activitySelect.value && mandat.type_intervention) {
                 // Mapper les types d'intervention aux activités (nouveaux et anciens noms)
                 const activityMap = {
-                    'swisscom': 'swisscom',
+                    'swisscom': 'fio_multinet',
+                    'fio_multinet': 'fio_multinet',
+                    'fio_circet': 'fio_circet',
                     'swiss4net': 'swiss4net',
                     'col_montante': 'col_montante',
                     'rollout': 'rollout',
                     'manchon': 'manchon',
+                    'infos': 'infos',
                     // Anciennes valeurs pour compatibilité
                     'ftth_fr': 'col_montante',
                     'sig': 'rollout',
@@ -1432,7 +1632,7 @@ function copyMandate(mandateNumber, btn) {
             // Masquer le menu déroulant
             hideMandateDropdown();
             
-            console.log('✅ Mandat sélectionné:', mandateNumber, '- Infos client pré-remplies');
+            logger.log('✅ Mandat sélectionné:', mandateNumber, '- Infos client pré-remplies');
         } catch (error) {
             console.error('Erreur sélection mandat:', error);
             alert('Erreur lors du chargement du mandat');
@@ -1455,10 +1655,11 @@ function copyMandate(mandateNumber, btn) {
 
     // Ouvrir le modal d'ajout
     async function openAddModal(technicianId) {
+        const techId = technicianId || 1;
         document.getElementById('modalTitle').textContent = 'Ajouter une intervention';
         document.getElementById('interventionForm').reset();
         document.getElementById('interventionId').value = '';
-        document.getElementById('technicianId').value = technicianId || 1;
+        document.getElementById('technicianId').value = techId;
         document.getElementById('startTime').value = '07:00';
         document.getElementById('endTime').value = '08:00';
         document.getElementById('mandateNumberSearch').value = '';
@@ -1467,11 +1668,14 @@ function copyMandate(mandateNumber, btn) {
         
         // Configurer l'écouteur pour le changement d'activité
         setupActivityChangeListener();
-        
-        // Charger les mandats assignés au technicien (statut "assigne" uniquement)
-        await loadMandatsForTechnician(technicianId || 1);
-        
+        toggleInfosModeUI();
+
+        // Ouvrir immédiatement le modal puis charger les mandats en arrière-plan
+        setMandateLoadingState('Chargement des mandats assignés...');
         document.getElementById('interventionModal').classList.add('active');
+
+        const requestToken = ++pendingMandateRequestToken;
+        await loadMandatsForTechnician(techId, { useCache: true, requestToken });
     }
 
     // Ouvrir le modal d'édition
@@ -1479,7 +1683,16 @@ function copyMandate(mandateNumber, btn) {
         document.getElementById('modalTitle').textContent = 'Modifier l\'intervention';
         document.getElementById('interventionId').value = intervention.id;
         document.getElementById('technicianId').value = intervention.employee_id;
-        document.getElementById('activity').value = intervention.activity;
+        const editActivityMap = {
+            swisscom: 'fio_multinet',
+            fio_multinet: 'fio_multinet',
+            fio_circet: 'fio_circet',
+            swiss4net: 'swiss4net',
+            col_montante: 'col_montante',
+            rollout: 'rollout',
+            manchon: 'manchon'
+        };
+        document.getElementById('activity').value = editActivityMap[intervention.activity] || intervention.activity || '';
         document.getElementById('mandateNumber').value = intervention.mandate_number;
         document.getElementById('clientName').value = intervention.client_name || '';
         document.getElementById('phone').value = intervention.phone || '';
@@ -1498,6 +1711,7 @@ function copyMandate(mandateNumber, btn) {
         document.getElementById('fibre2').value = intervention.fibre_2 || '';
         document.getElementById('fibre3').value = intervention.fibre_3 || '';
         document.getElementById('fibre4').value = intervention.fibre_4 || '';
+        toggleInfosModeUI();
         document.getElementById('interventionModal').classList.add('active');
     }
 
@@ -1535,28 +1749,36 @@ function copyMandate(mandateNumber, btn) {
         e.preventDefault();
         
         const id = document.getElementById('interventionId').value;
+        const selectedActivity = document.getElementById('activity').value;
+        const typedMandate = (document.getElementById('mandateNumber').value || document.getElementById('mandateNumberSearch').value || '').trim();
+
+        if (selectedActivity !== 'infos' && !typedMandate) {
+            alert('Numéro de mandat requis pour cette activité.');
+            return;
+        }
+
         const appointment = {
             employee_id: document.getElementById('technicianId').value,
-            date: currentDate.toISOString().split('T')[0],
-            activity: document.getElementById('activity').value,
-            mandate_number: document.getElementById('mandateNumber').value || document.getElementById('mandateNumberSearch').value,
-            client_name: document.getElementById('clientName').value,
-            phone: document.getElementById('phone').value,
-            email: document.getElementById('email').value || null,
-            address: document.getElementById('address').value,
-            npa: document.getElementById('npa').value,
-            city: document.getElementById('city').value,
-            start_time: document.getElementById('startTime').value,
-            end_time: document.getElementById('endTime').value,
+            date: toLocalYmd(currentDate),
+            activity: selectedActivity,
+            mandate_number: selectedActivity === 'infos' ? (typedMandate || `INFO-${Date.now()}`) : typedMandate,
+            client_name: selectedActivity === 'infos' ? 'Infos' : document.getElementById('clientName').value,
+            phone: selectedActivity === 'infos' ? null : document.getElementById('phone').value,
+            email: selectedActivity === 'infos' ? null : (document.getElementById('email').value || null),
+            address: selectedActivity === 'infos' ? 'N/A' : document.getElementById('address').value,
+            npa: selectedActivity === 'infos' ? '0000' : document.getElementById('npa').value,
+            city: selectedActivity === 'infos' ? 'N/A' : document.getElementById('city').value,
+            start_time: selectedActivity === 'infos' ? '07:00' : document.getElementById('startTime').value,
+            end_time: selectedActivity === 'infos' ? '08:00' : document.getElementById('endTime').value,
             note: document.getElementById('note').value,
-            is_urgent: document.getElementById('isUrgent').checked,
+            is_urgent: selectedActivity === 'infos' ? false : document.getElementById('isUrgent').checked,
             // Nouveaux champs techniques
-            pto_reference: document.getElementById('ptoReference').value || null,
-            cable_alim: document.getElementById('cableAlim').value || null,
-            fibre_1: document.getElementById('fibre1').value || null,
-            fibre_2: document.getElementById('fibre2').value || null,
-            fibre_3: document.getElementById('fibre3').value || null,
-            fibre_4: document.getElementById('fibre4').value || null
+            pto_reference: selectedActivity === 'infos' ? null : (document.getElementById('ptoReference').value || null),
+            cable_alim: selectedActivity === 'infos' ? null : (document.getElementById('cableAlim').value || null),
+            fibre_1: selectedActivity === 'infos' ? null : (document.getElementById('fibre1').value || null),
+            fibre_2: selectedActivity === 'infos' ? null : (document.getElementById('fibre2').value || null),
+            fibre_3: selectedActivity === 'infos' ? null : (document.getElementById('fibre3').value || null),
+            fibre_4: selectedActivity === 'infos' ? null : (document.getElementById('fibre4').value || null)
         };
         
         if (id) {
@@ -1565,6 +1787,7 @@ function copyMandate(mandateNumber, btn) {
         
         try {
             await saveAppointment(appointment);
+            clearMandateCache();
             closeModal();
             await renderInterventions();
         } catch (error) {
@@ -1615,6 +1838,8 @@ function copyMandate(mandateNumber, btn) {
     }
     
     // Afficher les détails d'une intervention
+    let _currentDetailIntervention = null;
+
     async function showInterventionDetail(id) {
         try {
             const { data: intervention, error } = await supabase
@@ -1624,6 +1849,8 @@ function copyMandate(mandateNumber, btn) {
                 .single();
             
             if (error) throw error;
+
+            _currentDetailIntervention = intervention;
             
             const tech = technicians.find(t => t.id === intervention.employee_id);
             const config = activityConfig[intervention.activity] || { 
@@ -1683,7 +1910,7 @@ function copyMandate(mandateNumber, btn) {
                     </div>
                     
                     <div class="flex gap-3 pt-4">
-                        <button onclick='openEditModal(${JSON.stringify(intervention).replace(/'/g, "\\'")})'
+                        <button onclick="openEditModal(_currentDetailIntervention)"
                                 class="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-sm">edit</span> Modifier
                         </button>
@@ -1939,10 +2166,15 @@ function copyMandate(mandateNumber, btn) {
 
     // Supprimer une intervention
     async function deleteIntervention(id) {
-        if (!confirm('Êtes-vous sûr de vouloir supprimer cette intervention ?')) return;
+        const isInfo = _currentDetailIntervention?.activity === 'infos';
+        const msg = isInfo
+            ? 'Supprimer ce rendez-vous "Infos" du planning ?\n\nCette entrée sera retirée de la base.'
+            : 'Retirer ce rendez-vous du planning ?\n\nLe mandat restera en base de données.';
+        if (!confirm(msg)) return;
         
         try {
-            await deleteAppointment(id);
+            await deleteAppointment(id, _currentDetailIntervention?.activity || null);
+            clearMandateCache();
             closeDetailPanel();
             await renderInterventions();
         } catch (error) {
@@ -1957,7 +2189,14 @@ function copyMandate(mandateNumber, btn) {
 
     // Noms d'affichage des activités
     const activityNames = {
-        'swisscom': 'Swisscom',
+        'infos': 'Infos',
+        'fio_multinet': 'FIO Multinet',
+        'fio_circet': 'FIO Circet',
+        'swisscom': 'FIO Multinet',
+        'swiss4net': 'Swiss4net',
+        'col_montante': 'Col. Montante',
+        'rollout': 'Rollout',
+        'manchon': 'Manchon',
         'ftth_fr': 'FTTH FR',
         'sig': 'SIG',
         'rea': 'REA'
@@ -2073,14 +2312,13 @@ function copyMandate(mandateNumber, btn) {
     let rdvNotifications = [];
     let rdvSubscription = null;
 
-    // Fonction pour basculer le modal des notifications
     function toggleNotifications() {
-        const modal = document.getElementById('notificationsModal');
-        modal.classList.toggle('active');
-        if (modal.classList.contains('active')) {
-            loadRdvNotifications();
-        }
+        const dd = document.getElementById('notifDropdown');
+        const isHidden = dd.classList.contains('hidden');
+        dd.classList.toggle('hidden');
+        if (isHidden) loadRdvNotifications();
     }
+
 
     // Charger les demandes de RDV non traitées
     async function loadRdvNotifications() {
@@ -2115,7 +2353,7 @@ function copyMandate(mandateNumber, btn) {
         const empty = document.getElementById('emptyRdv');
         const count = document.getElementById('rdvCount');
 
-        count.textContent = `${rdvNotifications.length} nouvelle(s) demande(s)`;
+        count.textContent = `${rdvNotifications.length}`;
 
         if (rdvNotifications.length === 0) {
             list.innerHTML = '';
@@ -2127,51 +2365,23 @@ function copyMandate(mandateNumber, btn) {
         list.innerHTML = rdvNotifications.map(rdv => {
             const date = new Date(rdv.calendrier || rdv.created_at);
             const dateStr = date.toLocaleDateString('fr-FR', { 
-                weekday: 'short', 
-                day: 'numeric', 
-                month: 'short', 
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
+                weekday: 'short', day: 'numeric', month: 'short',
+                hour: '2-digit', minute: '2-digit'
             });
 
             return `
-                <div class="bg-gray-50 rounded-xl p-4 border-2 border-gray-200 hover:border-primary/50 transition-all">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-primary text-sm">event</span>
-                                <p class="text-sm font-semibold text-gray-900">Mandat: ${rdv.numero_mandat || 'N/A'}</p>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-gray-400 text-sm">person</span>
-                                    <p class="text-sm text-gray-700">${rdv.nom || ''} ${rdv.prenom || ''}</p>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-gray-400 text-sm">phone</span>
-                                    <p class="text-sm text-gray-700">${rdv.telephone || 'N/A'}</p>
-                                </div>
-                                ${rdv.email ? `
-                                <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-gray-400 text-sm">mail</span>
-                                    <p class="text-sm text-gray-700 truncate">${rdv.email}</p>
-                                </div>
-                                ` : ''}
-                                <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-gray-400 text-sm">schedule</span>
-                                    <p class="text-sm text-gray-500">${dateStr}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button 
-                            onclick="markRdvAsProcessed('${rdv.id}')" 
-                            class="flex-shrink-0 size-10 bg-green-500 hover:bg-green-600 text-white rounded-lg flex items-center justify-center transition-colors shadow-sm"
-                            title="Marquer comme traité"
-                        >
-                            <span class="material-symbols-outlined text-xl">check</span>
-                        </button>
+                <div class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 border-b border-gray-100 last:border-0 transition-colors">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-gray-900 truncate">${rdv.numero_mandat || 'N/A'} — ${rdv.nom || ''} ${rdv.prenom || ''}</p>
+                        ${rdv.adresse ? `<p class="text-[11px] text-gray-600 mt-0.5 truncate">${rdv.adresse}</p>` : ''}
+                        <p class="text-[11px] text-gray-500 mt-0.5">${rdv.telephone || ''} ${rdv.email ? '· ' + rdv.email : ''}</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">${dateStr}</p>
                     </div>
+                    <button onclick="markRdvAsProcessed('${rdv.id}')" 
+                        class="flex-shrink-0 size-7 bg-green-500 hover:bg-green-600 text-white rounded-md flex items-center justify-center transition-colors"
+                        title="Marquer comme traité">
+                        <span class="material-symbols-outlined text-base">check</span>
+                    </button>
                 </div>
             `;
         }).join('');
@@ -2208,13 +2418,16 @@ function copyMandate(mandateNumber, btn) {
     // Mettre à jour le badge de notification
     function updateNotificationBadge() {
         const badge = document.getElementById('notificationBadge');
+        const btn = document.getElementById('notificationBtn');
         const count = rdvNotifications.length;
 
         if (count > 0) {
             badge.textContent = count > 99 ? '99+' : count;
             badge.classList.remove('hidden');
+            btn.classList.add('has-notif');
         } else {
             badge.classList.add('hidden');
+            btn.classList.remove('has-notif');
         }
     }
 
@@ -2232,7 +2445,7 @@ function copyMandate(mandateNumber, btn) {
                     table: 'RDV'
                 },
                 (payload) => {
-                    console.log('Changement RDV détecté:', payload);
+                    logger.log('Changement RDV détecté:', payload);
                     
                     if (payload.eventType === 'INSERT') {
                         // Nouvelle demande
@@ -2272,27 +2485,37 @@ function copyMandate(mandateNumber, btn) {
         
         technicians.forEach((tech, index) => {
             const tr = document.createElement('tr');
-            tr.className = 'group hover:bg-blue-50 transition-colors';
+            if (tech.isAbsent) {
+                tr.className = 'group transition-colors';
+                tr.style.cssText = 'background-color: rgba(254,202,202,0.5);'; // red-200 à 50%
+            } else {
+                tr.className = 'group hover:bg-blue-50 transition-colors';
+            }
             
             const techNumber = index + 1;
+            const absentBadge = tech.isAbsent
+                ? `<span class="ml-1 inline-flex items-center text-[10px] font-semibold text-red-600 bg-red-100 rounded px-1 py-0.5">Absent</span>`
+                : '';
+            const tdBg = tech.isAbsent ? 'bg-red-50/80' : 'bg-blue-50 group-hover:bg-blue-100';
+            const nameColor = tech.isAbsent ? 'text-red-900' : 'text-blue-900';
+            const specialtyColor = tech.isAbsent ? 'text-red-500' : 'text-blue-700';
+            const dotColor = tech.isAbsent ? 'bg-red-400' : 'bg-primary';
             
             tr.innerHTML = `
-                <td class="sticky left-0 z-10 bg-blue-50 border-r border-gray-200 p-3 group-hover:bg-blue-100 relative">
+                <td class="sticky left-0 z-10 ${tdBg} border-r border-gray-200 p-3 relative">
                     <div class="flex items-center gap-3">
                         <div class="relative">
-                            <div class="bg-gradient-to-br from-primary to-blue-700 rounded-full size-10 border border-white/10 flex items-center justify-center text-white font-bold text-sm">
+                            <div class="bg-gradient-to-br ${tech.isAbsent ? 'from-red-400 to-red-600' : 'from-primary to-blue-700'} rounded-full size-10 border border-white/10 flex items-center justify-center text-white font-bold text-sm">
                                 ${tech.name.split(' ').map(n => n[0]).join('').substring(0, 2)}
                             </div>
-                            <div class="absolute bottom-0 right-0 size-2.5 bg-primary border-2 border-white rounded-full"></div>
+                            <div class="absolute bottom-0 right-0 size-2.5 ${dotColor} border-2 border-white rounded-full"></div>
                         </div>
                         <div>
-                            <p class="text-sm font-bold text-blue-900">${tech.name}</p>
-                            <p class="text-xs text-blue-700">${tech.specialty}</p>
+                            <p class="text-sm font-bold ${nameColor} flex items-center gap-1">${tech.name}${absentBadge}</p>
+                            <p class="text-xs ${specialtyColor}">${tech.specialty}</p>
                         </div>
                     </div>
-                    <button class="add-btn" onclick="openAddModal('${tech.id}')">
-                        <span class="material-symbols-outlined text-lg">add</span>
-                    </button>
+                    ${!tech.isAbsent ? `<button class="add-btn" onclick="openAddModal('${tech.id}')"><span class="material-symbols-outlined text-lg">add</span></button>` : ''}
                 </td>
                 <td id="tech-${tech.id}-timeline" colspan="13" class="p-0 relative" style="height: 60px;">
                     <div class="absolute inset-0" style="pointer-events: none;">
